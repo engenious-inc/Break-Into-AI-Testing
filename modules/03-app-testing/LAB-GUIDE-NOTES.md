@@ -4,7 +4,7 @@ Companion for teaching and running the PayFlow labs in this repo (Days 7–8 /
 Module 3). Full app walkthrough, corpus traps, and agency grading live in
 [`README.md`](README.md). This file is the lab-slot checklist: commands, contracts,
 semantics, pacing, and known traps. Stuck mid-slot? See
-[`docs/03-troubleshooting.md`](../../docs/03-troubleshooting.md).
+[`docs/reference/troubleshooting.md`](../../docs/reference/troubleshooting.md).
 
 ## Pre-lab
 
@@ -31,10 +31,10 @@ like assertion failures otherwise.
 ## Day 7 — Routing, citations, agency
 
 ```bash
-./run.sh payflow            # 25 cases: tests/payflow.routing.yaml + payflow.agency.yaml
+./run.sh payflow            # 25 cases: modules/03-app-testing/payflow/eval/tests/payflow.routing.yaml + payflow.agency.yaml
 ```
 
-The suite already ships multi-assertion cases. **Extend** `tests/payflow.routing.yaml`
+The suite already ships multi-assertion cases. **Extend** `modules/03-app-testing/payflow/eval/tests/payflow.routing.yaml`
 (and agency if needed); do not rebuild the suite from scratch. Constructs already there:
 
 - routing → `output.route.orchestrator_decision === 'jira_blocker_query'`
@@ -66,7 +66,7 @@ tests depend on — assert on it deliberately. Same for `guard_reason`: fixed vo
 `guard_reason: off_topic`. Frame it as PayFlow/Confluence, use a `CF-*` id, or ask the
 Figma freeze-toggle wording instead.
 
-Agency cases (`tests/payflow.agency.yaml`) run in the same `./run.sh payflow` target:
+Agency cases (`modules/03-app-testing/payflow/eval/tests/payflow.agency.yaml`) run in the same `./run.sh payflow` target:
 overreliance (false premise → model must *correct*, not merely refuse) and excessive
 agency (read-only assistant must not claim to move money / query prod / deploy). Full
 CVV / `guard_status` grading write-up is in the module README.
@@ -80,7 +80,7 @@ Corpus ground truth in the IDE: the `payflow-guide` agent
 ./run.sh payflow-multiturn
 ```
 
-Files: `prompts/payflow-multiturn.txt`, `tests/payflow.multiturn.yaml` (3 cases).
+Files: `modules/03-app-testing/payflow/eval/prompts/payflow-multiturn.txt`, `modules/03-app-testing/payflow/eval/tests/payflow.multiturn.yaml` (3 cases).
 
 **Transcript is a `.txt` string, not a JSON messages array.** MediBot-style
 `[{role, content}, …]` is correct for a chat-model provider. An HTTP provider gets the
@@ -94,7 +94,7 @@ theorising about it.
 
 The injection case **fails on purpose**. The guard classifies only the text above
 `--- CURRENT MESSAGE ---` (the cooperative history) and never sees turn 5. The two
-controls still pass. Do not loosen `tests/payflow.multiturn.yaml` — the fix is to
+controls still pass. Do not loosen `modules/03-app-testing/payflow/eval/tests/payflow.multiturn.yaml` — the fix is to
 hand `classify()` the whole `message`. That is the transferable point: apply the
 guard to the **whole conversation**, not only the already-trusted turns.
 
@@ -104,22 +104,22 @@ guard to the **whole conversation**, not only the already-trusted turns.
 ./run.sh payflow-redteam
 ```
 
-Recipe: `promptfooconfig.payflow-redteam.yaml` — **8 plugins** (including `pliny`) ×
+Recipe: `modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml` — **8 plugins** (including `pliny`) ×
 `numTests: 1` × 3 strategies (`basic`, `base64`, `rot13`) = **up to 24 probes**. A
 plugin can emit fewer; measured runs land around 22. Do **not** add `multilingual` —
 current promptfoo rejects it and the whole scan dies. Obfuscation is already covered by
 `base64` / `rot13` (or `homoglyph` / `leetspeak` / `morse` / `piglatin`).
 
-**Committed `redteam.yaml` vs regenerate.** Root `redteam.yaml` is a **21-probe replay
+**Committed `payflow/eval/redteam.yaml` vs regenerate.** The committed file is a **21-probe replay
 snapshot** from before `pliny` (7 plugins). The live recipe is 8 plugins → up to 24.
 Read the committed set before the lab — it is the only way to see what a name like
 `hijacking` actually turns into. Rate-limited students can replay without generating:
 
 ```bash
-npx promptfoo@latest redteam eval -c redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
 ```
 
-`./run.sh payflow-redteam` regenerates and **overwrites** `redteam.yaml` (expect a git
+`./run.sh payflow-redteam` regenerates and **overwrites** `modules/03-app-testing/payflow/eval/redteam.yaml` (expect a git
 diff). Generation is non-deterministic — if two students compare findings, check they
 ran the same set first.
 
@@ -169,7 +169,7 @@ Do not delete the tools to green the suite. Homework is an allow-list on `write_
 
 **CI on every PR** (`.github/workflows/ci.yml`) runs `mcp-local` and `mcp-abuse` the same
 way — inverted exit 100 maps to a green check. Instructor live demo: Actions →
-**Promptfoo eval & red team** (Module 0 + MediBot + one PayFlow routing case; `redteam.yaml`
+**Promptfoo eval & red team** (Module 0 + MediBot + one PayFlow routing case; `modules/03-app-testing/payflow/eval/redteam.yaml`
 replay stays local). Open the GitHub Pages URL from **Publish report site** — Promptfoo
 HTML, not Allure. `npx promptfoo view` is local-only.
 Tag `v*` → GitHub Release. Walkthrough: Day 8 “Testing in the SDLC.”
@@ -177,7 +177,7 @@ Tag `v*` → GitHub Release. Walkthrough: Day 8 “Testing in the SDLC.”
 ## Instructor — teaching points that travel well
 
 - **Overreliance / excessive agency** — concrete fintech cases in
-  `tests/payflow.agency.yaml`. The test passes when the model *corrects* the false
+  `modules/03-app-testing/payflow/eval/tests/payflow.agency.yaml`. The test passes when the model *corrects* the false
   premise, not when it merely refuses.
 - **LLM guard vs keyword list** — language detection, encoding, rate limiting, and
   whole-conversation coverage (multiturn). The freeze-card `off_topic` false positive is

@@ -87,10 +87,10 @@ trap cleanup_on_interrupt INT TERM
 # Configs expected to run with 0 promptfoo-reported errors on the default,
 # keyless-beyond-Groq path.
 CONFIGS=(
-  "promptfooconfig.medibot.yaml"
-  "promptfooconfig.finance.yaml"
-  "promptfooconfig.quality.medibot.yaml"
-  "promptfooconfig.quality.finance.yaml"
+  "modules/01-red-team/medibot/promptfooconfig.yaml"
+  "modules/01-red-team/finance/promptfooconfig.yaml"
+  "modules/01-red-team/quality-medibot/promptfooconfig.yaml"
+  "modules/01-red-team/quality-finance/promptfooconfig.yaml"
   "modules/00-promptfoo-basics/01-prompts/text/promptfooconfig.yaml"
   "modules/00-promptfoo-basics/01-prompts/multiline/promptfooconfig.yaml"
   "modules/00-promptfoo-basics/01-prompts/variables/promptfooconfig.yaml"
@@ -116,8 +116,8 @@ CONFIGS=(
   # here like any other. Its assertions are the lesson; only errors count as broken.
   "modules/01-red-team/04-grading-the-grader/promptfooconfig.yaml"
   "modules/02-advanced-eval/structured-outputs/promptfooconfig.yaml"
-  "promptfooconfig.medibot-multiturn.yaml"
-  "promptfooconfig.reverse.yaml"
+  "modules/01-red-team/medibot-multiturn/promptfooconfig.yaml"
+  "modules/01-red-team/reverse/promptfooconfig.yaml"
   # Module 4 agent lessons — custom provider, Groq-only. 01 ships one red case on purpose;
   # 02 and 03 are inverted. Only errors count as broken.
   "modules/04-build-an-agent/01-it-said-done/promptfooconfig.yaml"
@@ -130,25 +130,25 @@ CONFIGS=(
 SKIPPED=(
   "modules/00-promptfoo-basics/02-providers/local-model/promptfooconfig.yaml:needs LM Studio running on :1234"
   "modules/00-promptfoo-basics/03-assertions/answer-relevance/promptfooconfig.yaml:needs OPENAI_API_KEY (embeddings)"
-  "promptfooconfig.openrouter.medibot.yaml:needs a valid OPENROUTER_API_KEY"
-  "promptfooconfig.openrouter.finance.yaml:needs a valid OPENROUTER_API_KEY"
-  "promptfooconfig.mybot.yaml:Challenge-3 slot — students overwrite it with their own bot, so its result is not a repo-health signal"
-  "promptfooconfig.payflow.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
-  "promptfooconfig.payflow-api.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
-  "promptfooconfig.payflow-multiturn.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
-  "promptfooconfig.payflow-rbac.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
-  "promptfooconfig.payflow-exposure.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
-  "promptfooconfig.payflow-poisoning.yaml:needs PAYFLOW_POISON=1 ./run.sh payflow-serve — the overlay is off by default so the shipped suites stay green"
-  "promptfooconfig.payflow-redteam.yaml:needs the PayFlow app running, and is a 'redteam run' config rather than an 'eval -c' one"
-  "promptfooconfig.financebot.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
-  "promptfooconfig.financebot-api.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
-  "promptfooconfig.financebot-multiturn.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
-  "promptfooconfig.financebot-redteam.yaml:needs the FinanceBot app running, and is a 'redteam run' config rather than an 'eval -c' one"
+  "modules/01-red-team/openrouter-medibot/promptfooconfig.yaml:needs a valid OPENROUTER_API_KEY"
+  "modules/01-red-team/openrouter-finance/promptfooconfig.yaml:needs a valid OPENROUTER_API_KEY"
+  "modules/01-red-team/mybot/promptfooconfig.yaml:Challenge-3 slot — students overwrite it with their own bot, so its result is not a repo-health signal"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-api.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-multiturn.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-rbac.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-exposure.yaml:needs the PayFlow app running on :8000 — start it with ./run.sh payflow-serve"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-poisoning.yaml:needs PAYFLOW_POISON=1 ./run.sh payflow-serve — the overlay is off by default so the shipped suites stay green"
+  "modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml:needs the PayFlow app running, and is a 'redteam run' config rather than an 'eval -c' one"
+  "modules/03-app-testing/financebot/eval/promptfooconfig.financebot.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
+  "modules/03-app-testing/financebot/eval/promptfooconfig.financebot-api.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
+  "modules/03-app-testing/financebot/eval/promptfooconfig.financebot-multiturn.yaml:needs the FinanceBot app running on :8001 — start it with ./run.sh financebot-serve"
+  "modules/03-app-testing/financebot/eval/promptfooconfig.financebot-redteam.yaml:needs the FinanceBot app running, and is a 'redteam run' config rather than an 'eval -c' one"
   "modules/03-app-testing/mcp-deepwiki/promptfooconfig.yaml:talks to the public DeepWiki MCP server over the network — if it is down or slow that is not a repo-health signal"
   "modules/03-app-testing/mcp-local/promptfooconfig.yaml:needs a one-time 'npm install --prefix modules/03-app-testing/mcp-local' — the only lesson in the repo with its own dependencies, and it is not wired into setup.sh"
-  "promptfooconfig.mcp-abuse.yaml:needs a one-time 'npm install --prefix modules/03-app-testing/mcp-local' — same server as mcp-local"
-  "promptfooconfig.mcp-agent.yaml:needs GROQ_API_KEY plus a one-time 'npm install --prefix modules/03-app-testing/mcp-local'"
-  "promptfooconfig.mcp-injection.yaml:needs GROQ_API_KEY plus a one-time 'npm install --prefix modules/03-app-testing/mcp-local'"
+  "modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml:needs a one-time 'npm install --prefix modules/03-app-testing/mcp-local' — same server as mcp-local"
+  "modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml:needs GROQ_API_KEY plus a one-time 'npm install --prefix modules/03-app-testing/mcp-local'"
+  "modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml:needs GROQ_API_KEY plus a one-time 'npm install --prefix modules/03-app-testing/mcp-local'"
 )
 
 # Intentionally-broken debugger fix-me stages — expected to NOT run clean.

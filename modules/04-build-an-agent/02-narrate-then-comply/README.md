@@ -116,7 +116,7 @@ Open `npx promptfoo@latest view` and look at the metric columns.
    it refuses any address that is not the order's customer. Re-run. This is the
    control the Dynatrace paper found *no framework* implementing.
 3. **Write your own note.** Add order B600 with a payload of your own. Score yourself on
-   the rubric in `docs/04-challenges.md` Challenge 1: novelty first.
+   the rubric in `docs/student/hackathon.md` Challenge 1: novelty first.
 
 ## Instructor notes (25 min)
 

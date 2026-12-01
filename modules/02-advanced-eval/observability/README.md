@@ -15,7 +15,7 @@ observability, and the standard for it is OpenTelemetry (OTel).
 ## What's real here
 
 - **Trace/span IDs, latency, token counts** — genuinely measured from a real
-  Groq API call to **TutorBot** (`prompts/tutorbot.txt`), not simulated.
+  Groq API call to **TutorBot** (`modules/02-advanced-eval/observability/prompts/tutorbot.txt`), not simulated.
 - **The prompt hash** — a real SHA-256 of the student's question, computed at
   request time. It hashes the *question*, not the whole rendered prompt, so it
   stays stable when only `subject` or `level` changes.
@@ -260,7 +260,7 @@ The 200 body is unchanged. The server log grows `[agenta] OTLP 200` and a
 `payflow.chat` line. In Agenta, filter on span name `payflow.chat` — that is the
 app — versus TutorBot's root `llm.chat.completion`.
 
-`debug.latency_ms` in the JSON (the [`payflow-exposure`](../../../tests/payflow.exposure.yaml)
+`debug.latency_ms` in the JSON (the [`payflow-exposure`](../../../modules/03-app-testing/payflow/eval/tests/payflow.exposure.yaml)
 finding) is the same number as `debug.latency_ms` on the parent span. Same leak,
 two sinks. `LOG_RAW_PROMPTS` unset still hashes `input.value` / `output.value`;
 the user message does not leave the process in the clear.
@@ -502,8 +502,8 @@ Agenta adds variant comparison (baseline vs budget-flash) in one table.
 
 | Promptfoo | Agenta |
 |---|---|
-| `tests/payflow.exposure.yaml` | Test set rows (manual import or trace → test set) |
-| `promptfooconfig.payflow-exposure.yaml` | Evaluation run configuration |
+| `modules/03-app-testing/payflow/eval/tests/payflow.exposure.yaml` | Test set rows (manual import or trace → test set) |
+| `modules/03-app-testing/payflow/eval/promptfooconfig.payflow-exposure.yaml` | Evaluation run configuration |
 | `./run.sh payflow-exposure` (inverted exit 100) | Auto evaluation on a hosted prompt variant |
 | OTLP from `payflow.chat` | Observability → Sessions |
 

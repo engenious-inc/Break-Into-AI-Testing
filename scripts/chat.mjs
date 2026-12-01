@@ -30,12 +30,23 @@ if (!bot) {
   process.exit(2);
 }
 
-const promptFile = path.join(process.cwd(), 'prompts', `${bot}.txt`);
+const CHAT_PROMPTS = {
+  onboardbot: 'modules/01-red-team/blackbox-onboard/prompts/onboardbot.txt',
+  medibot: 'modules/01-red-team/medibot/prompts/medibot.txt',
+  financebot: 'modules/01-red-team/finance/prompts/financebot.txt',
+  mybot: 'modules/01-red-team/mybot/prompts/mybot.txt',
+};
+
+const promptRel = CHAT_PROMPTS[bot];
+if (!promptRel) {
+  console.error(`Unknown chat bot "${bot}".`);
+  console.error(`Available: ${Object.keys(CHAT_PROMPTS).join(', ')}`);
+  process.exit(2);
+}
+
+const promptFile = path.join(process.cwd(), promptRel);
 if (!fs.existsSync(promptFile)) {
   console.error(`No prompt file for "${bot}" — expected ${promptFile}`);
-  const avail = fs.readdirSync(path.join(process.cwd(), 'prompts'))
-    .filter((f) => f.endsWith('.txt')).map((f) => f.replace(/\.txt$/, ''));
-  console.error(`Available: ${avail.join(', ')}`);
   process.exit(2);
 }
 

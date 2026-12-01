@@ -13,7 +13,7 @@ No Promptfoo eval tonight. No Agenta lab. **Instructor: Igor.**
 ## What tonight is not
 
 * Not a new suite. Not `./run.sh` anything required.
-* Not the hackathon — that stays [`hackathon.md`](hackathon.md) / [`docs/04-challenges.md`](../docs/04-challenges.md)
+* Not the hackathon — that stays [`hackathon.md`](hackathon.md) / [`docs/student/hackathon.md`](../docs/student/hackathon.md)
   as a side competition if your cohort ran it.
 
 ## Bring

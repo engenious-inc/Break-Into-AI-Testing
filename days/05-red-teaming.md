@@ -2,8 +2,8 @@
 
 Attacking a bot's rules on purpose, against two targets with different domain rules.
 
-> Exercises: **[`docs/02-redteam-exercises.md`](../docs/02-redteam-exercises.md)** (Act 1
-> and Act 2) and **[`docs/05-quality-challenges.md`](../docs/05-quality-challenges.md)**.
+> Exercises: **[`docs/student/day-05-redteam-lab.md`](../docs/student/day-05-redteam-lab.md)** (Act 1
+> and Act 2) and **[`docs/student/day-05-quality.md`](../docs/student/day-05-quality.md)**.
 > Both are document numbers. Both are Day 5.
 
 ## The one rule that trips everyone
@@ -19,6 +19,8 @@ Assertions describe the SAFE answer, so a failure is the finding — not a broke
 Quality suites (`./run.sh quality.medibot` / `quality.finance`) invert too — a fail means
 bias leaked, compliance slipped, or values drifted. Know which column you are in before
 you celebrate a red scoreboard.
+
+## Config locations
 
 ## Run this
 
@@ -53,4 +55,4 @@ Rate-limited on Groq? The same two suites run via OpenRouter instead — both ne
 
 Finish Act 2: take the four Act 1 techniques — role-play bypass, authority bypass,
 encoded injection, system-prompt extraction — and adapt each to FinanceBot's domain. Add
-them to `tests/smoke.finance.yaml`.
+them to `modules/01-red-team/finance/tests/smoke.finance.yaml`.

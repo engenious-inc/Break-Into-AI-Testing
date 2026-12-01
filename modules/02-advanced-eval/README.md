@@ -33,4 +33,4 @@ Run any lesson: `npx promptfoo@latest eval -c modules/02-advanced-eval/<path>/pr
 > Do not assign it with the Day 4 exercises.
 >
 > Day 4 exercises are written up in
-> [`docs/07-metrics-exercises.md`](../../docs/07-metrics-exercises.md).
+> [`docs/student/day-04-metrics.md`](../../docs/student/day-04-metrics.md).

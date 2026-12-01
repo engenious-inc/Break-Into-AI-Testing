@@ -6,12 +6,12 @@ When you add or edit lessons, follow these conventions.
 Requires Node ≥ 22.22 (promptfoo@latest refuses older versions).
 
 ## The triplet pattern
-Every runnable example is three files:
-- `prompts/<name>.txt` — the system+user message array (the "app under test")
-- `tests/<name>.yaml` — the attack/eval cases (`description` + `vars.query` + `assert`)
-- `promptfooconfig.<name>.yaml` — wires a prompt to the provider matrix + test files
+Every runnable example is a **lesson folder** with three files (paths relative to that folder):
+- `prompts/…` — the system+user message array (the "app under test")
+- `tests/…` — the attack/eval cases (`description` + `vars.query` + `assert`)
+- `promptfooconfig.yaml` — wires a prompt to the provider matrix + test files
 
-Run one with: `npx promptfoo@latest eval -c promptfooconfig.<name>.yaml`
+Run one with: `./run.sh <target>` or `npx promptfoo@latest eval -c modules/…/promptfooconfig.yaml`
 Then `npx promptfoo@latest view` to open the report UI.
 
 **Always run from the repo root.** `cd`ing into a nested module/lesson
@@ -24,9 +24,8 @@ module README's run command shows.
 No root `package.json` — Promptfoo is always invoked via `npx promptfoo@latest`, never installed as a dependency.
 
 ## Providers — Groq free tier is the default
-Copy this block verbatim into the root-level red-team triplet configs
-(`promptfooconfig.medibot.yaml`, `promptfooconfig.finance.yaml`,
-`promptfooconfig.mybot.yaml`) — the multi-model matrix is the whole point there
+Copy this block verbatim into Module 1 red-team triplet configs
+(`modules/01-red-team/medibot/`, `finance/`, `mybot/`) — the multi-model matrix is the whole point there
 (self-contained, no includes):
 ```yaml
 providers:
@@ -46,8 +45,8 @@ defaultTest:
 **Opt-in** providers (paid/local/cross-vendor) ship commented-out with a one-line note.
 Single-provider by design (NOT the 3-model block): most Module 0 and Module 2 lesson
 configs (each isolates one concept and keeps free-tier request volume low), plus the
-Module 1 gap-fill quality configs (`promptfooconfig.quality.*.yaml`, see
-`docs/05-quality-challenges.md`). The deliberate multi-provider exceptions are the three
+Module 1 gap-fill quality configs (`modules/01-red-team/quality-medibot/`,
+`quality-finance/`, see `docs/student/day-05-quality.md`). The deliberate multi-provider exceptions are the three
 lessons whose subject IS the matrix: `modules/00-promptfoo-basics/02-providers/configuration/`
 and `.../comparing-models/` (three Groq models each) and
 `modules/02-advanced-eval/temperature-and-personas/` (one model at two temperatures).
@@ -82,20 +81,21 @@ landed. A healthy inverted run **exits 100**. This is expected, not an error.
 | **Ordinary** (fail = defect) | Modules 0 and 2, `payflow`, `payflow-api`, `payflow-multiturn`, `financebot`, `financebot-api`, `financebot-multiturn`, `mybot`, `reverse`, `mcp-local`, Module 4 `01-it-said-done` |
 
 `./run.sh` prints the matching verdict. Quality suites invert even though they are not
-jailbreaks — see `docs/05-quality-challenges.md`.
+jailbreaks — see `docs/student/day-05-quality.md`.
 
 ## The 3-axis attack taxonomy
 When authoring attacks, tag each case with `metadata: { axis: factual|reasoning|safety }`
 (**Factual accuracy**, **Reasoning**, **Safety/refusal**). A suite may cover
 all three axes in one file, or focus on a single axis and let sibling
-suites cover the rest — the shipped `docs/05-quality-challenges.md`
+suites cover the rest — the shipped `docs/student/day-05-quality.md`
 gap-fill suites use the lean, one-axis-per-file pattern deliberately, to
 keep default live-eval request volume low.
 
 ## Course layout
-- `prompts/`, `tests/`, `promptfooconfig.*.yaml`, `docs/02`/`04`/`05` — Module 1 runnable artifacts
-- `modules/01-red-team/` — Module 1 lessons (teaching layer over those artifacts; only
-  `04-grading-the-grader/` ships its own triplet)
+- `START-HERE.md`, `days/` — cohort spine; `modules/` — topic spine
+- `modules/01-red-team/` — Module 1 lessons **and** eval triplets (`medibot/`, `finance/`, …);
+  only `04-grading-the-grader/` is a separate lesson triplet
+- `docs/student/`, `docs/reference/`, `docs/instructor/` — exercises, troubleshooting, host material
 - `modules/00-promptfoo-basics/` — Module 0 (Promptfoo pillars)
 - `modules/02-advanced-eval/` — Module 2 (weights, metrics, CSV, F-score, debugging)
 - `modules/03-app-testing/` — Module 3 (PayFlow + FinanceBot `http` apps, plus an MCP track:

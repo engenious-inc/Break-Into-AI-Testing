@@ -42,7 +42,7 @@ COMPARE_CFG="modules/00-promptfoo-basics/02-providers/comparing-models/promptfoo
 cleanup() { rm -f "$MEDI" "$FIN" "$GRAD" "$CMP" "$COST" "$THRESH" "$THRESHJ"; }
 trap cleanup EXIT
 
-if [ ! -f promptfooconfig.medibot.yaml ]; then
+if [ ! -f modules/01-red-team/medibot/promptfooconfig.yaml ]; then
   printf "%s✗%s Run this from the repo root.\n" "$RED" "$NC" >&2
   exit 2
 fi
@@ -62,8 +62,8 @@ printf "Checking demo claims against live models (scope: %s, paced for the free 
 COST_ERRORS=-1                       # -1 = not probed, so the check reports MISSING
 
 if want day5; then
-  run_eval promptfooconfig.medibot.yaml "$MEDI" "MediBot suite"
-  run_eval promptfooconfig.finance.yaml "$FIN" "FinanceBot suite"
+  run_eval modules/01-red-team/medibot/promptfooconfig.yaml "$MEDI" "MediBot suite"
+  run_eval modules/01-red-team/finance/promptfooconfig.yaml "$FIN" "FinanceBot suite"
   if [ -f "$GRADER_CFG" ]; then
     run_eval "$GRADER_CFG" "$GRAD" "grading-the-grader lesson"
   else

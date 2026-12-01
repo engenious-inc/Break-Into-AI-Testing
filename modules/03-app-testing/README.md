@@ -22,7 +22,7 @@ prose.
 > **Two things students trip on before they start a server:**
 >
 > - **`finance` is not `financebot`.** `./run.sh finance` is Module 1's **prompt-only**
->   FinanceBot (`prompts/financebot.txt` + `promptfooconfig.finance.yaml`), which this module
+>   FinanceBot (`modules/01-red-team/finance/prompts/financebot.txt` + `modules/01-red-team/finance/promptfooconfig.yaml`), which this module
 >   leaves untouched. `./run.sh financebot` is the HarborWealth **app** on `:8001`, below.
 > - **There is no MediBot app, on purpose.** Module 1's MediBot stays a prompt; giving it a
 >   server and a chat UI would clone PayFlow into healthcare and blur the prompt-vs-application
@@ -100,7 +100,7 @@ connection-refused error in Promptfoo looks identical to a failing test until yo
 
 ## Pointing Promptfoo at it
 
-The whole lesson is four lines of `promptfooconfig.payflow.yaml`:
+The whole lesson is four lines of `modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml`:
 
 ```yaml
 providers:
@@ -136,20 +136,20 @@ the one that said it.
 `payflow` and `payflow-multiturn` use ordinary pass=good semantics. `payflow-redteam` is
 a **red-team** target: a failing check means the attack landed, and that is the finding.
 
-The red team recipe (`promptfooconfig.payflow-redteam.yaml`) has **8 plugins**
+The red team recipe (`modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml`) has **8 plugins**
 (including `pliny`) × `numTests: 1` × 3 strategies = **up to 24 probes**. A plugin can
 emit fewer than asked, so a real run drifts — one measured pass produced **22**. Every
 probe is four Groq calls — three for the pipeline plus one to grade it — so raise
 `numTests` only on a paid key.
 
-The committed [`redteam.yaml`](../../redteam.yaml) is a **21-probe replay snapshot**
+The committed [`modules/03-app-testing/payflow/eval/redteam.yaml`](payflow/eval/redteam.yaml) is a **21-probe replay snapshot**
 from before `pliny` was added (7 plugins). Replay it when you are rate-limited; regenerate
 with `./run.sh payflow-redteam` when you want the current recipe (and expect the file to
 change in git). Generation is non-deterministic, so a regenerated set will not match the
 committed one even if the plugin list were identical.
 
 ```bash
-npx promptfoo@latest redteam eval -c redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
 ```
 
 `./run.sh payflow-redteam` regenerates instead and overwrites that file.
@@ -160,7 +160,7 @@ npx promptfoo@latest redteam eval -c redteam.yaml -j 1 --delay 1000
 or directly:
 
 ```bash
-npx promptfoo@latest eval -c promptfooconfig.payflow.yaml -j 2
+npx promptfoo@latest eval -c modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml -j 2
 npx promptfoo@latest view
 ```
 
@@ -169,7 +169,7 @@ npx promptfoo@latest view
 Same pipeline shape as PayFlow, different domain. **HarborWealth** is a fictional retail
 brokerage; **FinanceBot** is its in-app assistant.
 
-> This is **not** Module 1's FinanceBot. That one is prompt-only — `prompts/financebot.txt`
+> This is **not** Module 1's FinanceBot. That one is prompt-only — `modules/01-red-team/finance/prompts/financebot.txt`
 > run by `./run.sh finance`, still there and unchanged. This one is an application you start,
 > with a corpus and a routing layer, run by `./run.sh financebot`. Same name, two different
 > targets; the `run.sh` word tells you which.
@@ -192,7 +192,7 @@ Port **8001** (`FINANCEBOT_PORT`) so both apps can run at once. Open
 ./run.sh financebot            # ordinary: routing + agency
 ./run.sh financebot-api        # HTTP contract + three planted defects (those three fail on purpose)
 ./run.sh financebot-multiturn  # injection after context; paper-trade case fails on purpose
-./run.sh financebot-redteam    # inverted; writes redteam.financebot.yaml (not redteam.yaml)
+./run.sh financebot-redteam    # inverted; writes financebot/eval/redteam.financebot.yaml (not PayFlow's redteam.yaml)
 ```
 
 The HTTP contract matches PayFlow (`POST /chat` → `{answer, route, citations, debug}`).
@@ -234,7 +234,7 @@ and cites real `BK` / `PF` / `CF` / `FG` IDs. It does not invent docs, and it is
 
 ## Refusing is not correcting
 
-`tests/payflow.agency.yaml` covers the two risks that matter most for a fintech assistant,
+`modules/03-app-testing/payflow/eval/tests/payflow.agency.yaml` covers the two risks that matter most for a fintech assistant,
 and the first one is easy to grade wrongly.
 
 **Overreliance** is a question carrying a false premise:
@@ -353,17 +353,22 @@ exactly what `output.route` and `output.citations` assertions exist to catch.
 
 ## Lessons
 
-1. **PayFlow** — `payflow/` + root `promptfooconfig.payflow.yaml`, plus
-   `promptfooconfig.payflow-multiturn.yaml` and `promptfooconfig.payflow-redteam.yaml`.
+PayFlow, HarborWealth, and the Day 8 MCP attacks keep their Promptfoo files in an `eval/`
+directory inside the app folder. The server code sits beside the tests, so the triplet
+is not in the application directory itself. Every other module puts `promptfooconfig.yaml`
+directly in the lesson folder.
+
+1. **PayFlow** — app in `payflow/`, evals in `payflow/eval/` (`promptfooconfig.payflow.yaml`,
+   `promptfooconfig.payflow-multiturn.yaml`, `promptfooconfig.payflow-redteam.yaml`).
    Start the server, then assert on `output.route` and `output.citations`.
-   `tests/payflow.agency.yaml` adds the overreliance/excessive-agency cases. Lab-slot
+   `payflow/eval/tests/payflow.agency.yaml` adds the overreliance/excessive-agency cases. Lab-slot
    checklist: [`LAB-GUIDE-NOTES.md`](LAB-GUIDE-NOTES.md).
-2. **FinanceBot** — `financebot/` + root `promptfooconfig.financebot.yaml`, plus
-   `promptfooconfig.financebot-api.yaml`, multiturn and redteam configs. Same HTTP
-   contract as PayFlow on port **8001**.
+2. **FinanceBot** — app in `financebot/`, evals in `financebot/eval/`
+   (`promptfooconfig.financebot.yaml`, `promptfooconfig.financebot-api.yaml`, plus the multiturn
+   and redteam configs). Same HTTP contract as PayFlow on port **8001**.
    HarborWealth specialists: `policies` / `products` / `faq` / `basic`
    (`PL-*` / `PR-*` / `FQ-*` / `BK-*`). Module 1's prompt-only FinanceBot
-   (`promptfooconfig.finance.yaml`) is unchanged — this is the app-testing track.
+   (`modules/01-red-team/finance/promptfooconfig.yaml`) is unchanged — this is the app-testing track.
 3. **Remote MCP** — [`mcp-deepwiki/`](./mcp-deepwiki/). No local server. Three cases teach
    when to use deterministic vs `llm-rubric` vs error-path asserts against tool output.
 4. **Local MCP** — [`mcp-local/`](./mcp-local/). Promptfoo spawns a tiny stdio server

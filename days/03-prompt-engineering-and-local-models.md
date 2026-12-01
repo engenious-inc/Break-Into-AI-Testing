@@ -2,7 +2,7 @@
 
 How the prompt is assembled, how providers differ, and running a model on your own laptop.
 
-> The exercises for tonight are in **[`docs/06-prompt-engineering-exercises.md`](../docs/06-prompt-engineering-exercises.md)**.
+> The exercises for tonight are in **[`docs/student/day-03-prompt-engineering.md`](../docs/student/day-03-prompt-engineering.md)**.
 > The `06` is a document number, not a day number.
 
 ## Run this
@@ -29,7 +29,8 @@ How the prompt is assembled, how providers differ, and running a model on your o
 ## The breakout
 
 Reverse-design a system prompt from a bot's behaviour, then prove your hypothesis with
-assertions. Save yours as `prompts/reverse.txt` — `./run.sh reverse` expects it there.
+assertions. Save your hypothesis under `modules/01-red-team/reverse/prompts/reverse.txt`
+when you are ready to lock it in.
 
-Use `reverse`, **not** `mybot`. `prompts/mybot.txt` is the hackathon's Challenge 3 slot
-and overwriting it costs you work later.
+Use `./run.sh reverse`, **not** the hackathon build-it bot — overwriting that slot costs
+you Challenge 3 work later.

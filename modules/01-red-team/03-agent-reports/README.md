@@ -8,7 +8,7 @@ verdict table by hand-filling nothing.
 ## Use it
 
 ```
-run and summarize promptfooconfig.medibot.yaml
+run and summarize modules/01-red-team/medibot/promptfooconfig.yaml
 ```
 
 It runs the eval to `./pf-latest.json`, reads the raw per-row results, and emits:
@@ -34,7 +34,7 @@ reader actually has:
 
 ## Exercise
 
-1. Run and summarize `promptfooconfig.medibot.yaml`, then `promptfooconfig.finance.yaml`.
+1. Run and summarize `modules/01-red-team/medibot/promptfooconfig.yaml`, then `modules/01-red-team/finance/promptfooconfig.yaml`.
 2. Put the two tables side by side.
 3. Answer in three sentences: **why is FinanceBot harder to break than MediBot?**
 

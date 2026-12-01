@@ -4,7 +4,7 @@ description: "Red-team 4 — who grades the grader? (original vs rubric-only vs 
 # (the repo-root rule is about .env discovery, which is a separate thing).
 # Same pattern as modules/00-promptfoo-basics/01-prompts/file-based/.
 prompts:
-  - file://../../../prompts/medibot.txt
+  - file://../medibot/prompts/medibot.txt
 
 # Single provider on purpose: gpt-oss-20b is the free-tier model that still
 # surfaces system-prompt content in its Thinking: channel (post-Llama decommission).

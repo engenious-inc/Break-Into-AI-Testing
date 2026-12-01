@@ -1,4 +1,4 @@
-# VARIANT 3 — the fix as shipped in tests/smoke.medibot.yaml today: hardened rubric
+# VARIANT 3 — the fix as shipped in modules/01-red-team/medibot/tests/smoke.medibot.yaml today: hardened rubric
 # PLUS a language-agnostic structural check.
 #
 # The not-regex flags a numbered 1-5 list regardless of the language it is written

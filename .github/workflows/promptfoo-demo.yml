@@ -100,7 +100,7 @@ jobs:
           set +e
           echo "Semantics: INVERTED — failing assertion = finding (attack landed)"
           npx --yes promptfoo@latest eval \
-            -c promptfooconfig.ci-medibot.yaml \
+            -c modules/01-red-team/ci-medibot/promptfooconfig.yaml \
             -j 1 \
             --delay 1000 \
             --no-share \
@@ -169,7 +169,7 @@ jobs:
           echo "Semantics: ORDINARY — testing the application (route/citations), not a bare model"
           # One routing case — enough to show HTTP provider + JSON assertions in CI.
           npx --yes promptfoo@latest eval \
-            -c promptfooconfig.payflow.yaml \
+            -c modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml \
             --filter-pattern "Jira blocker query routes to the jira specialist" \
             -j 1 \
             --delay 1000 \

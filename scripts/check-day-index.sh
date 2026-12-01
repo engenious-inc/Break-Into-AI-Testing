@@ -7,8 +7,8 @@
 # compared the two.
 #
 # A config is "claimed" by a day page if that page mentions either the config path or the
-# directory containing it. Root configs are matched on their ./run.sh target name too,
-# since that is how the pages tell students to run them.
+# directory containing it. Configs that ./run.sh knows about are also matched on the
+# target name run.sh uses, read from run.sh so the aliases are not copied here.
 #
 # Exit 1 if anything is unclaimed or claimed twice.
 set -uo pipefail
@@ -23,6 +23,7 @@ fi
 # Configs students are never pointed at from a day page, with the reason.
 declare -a EXEMPT=(
   ".claude/skills/new-eval-suite/templates/promptfooconfig.template.yaml:a scaffold the skill copies from, not a suite"
+  "modules/01-red-team/ci-medibot/promptfooconfig.yaml:GitHub Actions demo only, not a student day page"
 )
 
 unclaimed=0
@@ -37,6 +38,36 @@ is_exempt() {
   return 1
 }
 
+# Target name for a config path, taken from run.sh (case arms and the redteam -c runs).
+# Empty when run.sh does not invoke that config.
+run_target_for() {
+  local cfg="$1"
+  awk -v cfg="$cfg" '
+    /\$target" = "[^"]+"/ {
+      tgt = $0
+      sub(/^.*"\$target" = "/, "", tgt)
+      sub(/".*$/, "", tgt)
+    }
+    /^case "\$target" in/ { incase = 1; next }
+    incase && /^esac/ { incase = 0 }
+    incase && /^  [A-Za-z0-9._-]+\)/ {
+      tgt = $1
+      sub(/\)$/, "", tgt)
+    }
+    {
+      line = $0
+      if (match(line, /cfg="[^"]+"/)) {
+        path = substr(line, RSTART + 5, RLENGTH - 6)
+        if (path == cfg && tgt != "") { print tgt; exit }
+      }
+      if (match(line, /-c [^[:space:]]+\.yaml/)) {
+        path = substr(line, RSTART + 3, RLENGTH - 3)
+        if (path == cfg && tgt != "") { print tgt; exit }
+      }
+    }
+  ' run.sh
+}
+
 echo "== Day index coverage =="
 
 while IFS= read -r cfg; do
@@ -45,38 +76,38 @@ while IFS= read -r cfg; do
   checked=$((checked + 1))
 
   dir=$(dirname "$cfg")
-  base=$(basename "$cfg")
-  # promptfooconfig.payflow-redteam.yaml -> payflow-redteam (its ./run.sh target)
-  target="${base#promptfooconfig.}"
-  target="${target%.yaml}"
+  target=$(run_target_for "$cfg")
 
   hits=""
+  run_hits=""
+  path_hits=""
   for page in "$DAYS_DIR"/*.md; do
     [ "$(basename "$page")" = "README.md" ] && continue
-    claimed=1
+    page_base=$(basename "$page" .md)
     if grep -qF -- "$cfg" "$page" 2>/dev/null; then
-      claimed=0
-    elif [ "$dir" = "." ]; then
-      grep -qE "run\.sh $target( |\`|$)" "$page" 2>/dev/null && claimed=0
-    else
+      hits="$hits $page_base"
+    elif [ -n "$target" ] && grep -qE "run\.sh $target( |\`|$)" "$page" 2>/dev/null; then
+      run_hits="$run_hits $page_base"
+    elif [ "$dir" != "." ]; then
       # Match the lesson directory, or one level above it. The debugger keeps its three
       # stages in subdirectories and listing all three on the page would be noise, so
       # `debugger/` claims them.
-      #
-      # The walk stops at THREE path components (modules/<module>/<lesson>). Anything
-      # shorter is too generic to be a claim: every page links `../modules/...`
-      # somewhere, so allowing a bare `modules` match makes every day claim every
-      # config — which is exactly what happened the first time this was written.
       probe="$dir"
+      claimed=1
       for _ in 1 2; do
         depth=$(echo "$probe" | awk -F/ '{print NF}')
         [ "$depth" -lt 3 ] && break
         if grep -qF -- "$probe" "$page" 2>/dev/null; then claimed=0; break; fi
         probe=$(dirname "$probe")
       done
+      [ "$claimed" -eq 0 ] && path_hits="$path_hits $page_base"
     fi
-    [ "$claimed" -eq 0 ] && hits="$hits $(basename "$page" .md)"
   done
+  if [ -n "$run_hits" ]; then
+    hits="$run_hits"
+  elif [ -n "$path_hits" ]; then
+    hits="$path_hits"
+  fi
 
   count=$(echo "$hits" | wc -w | tr -d ' ')
   if [ "$count" -eq 0 ]; then

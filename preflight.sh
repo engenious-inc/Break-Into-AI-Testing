@@ -66,8 +66,8 @@ fi
 
 # 5. Starter files intact
 missing=()
-for f in promptfooconfig.medibot.yaml prompts/medibot.txt tests/smoke.medibot.yaml \
-         promptfooconfig.mybot.yaml prompts/mybot.txt tests/mybot.yaml; do
+for f in modules/01-red-team/medibot/promptfooconfig.yaml modules/01-red-team/medibot/prompts/medibot.txt modules/01-red-team/medibot/tests/smoke.medibot.yaml \
+         modules/01-red-team/mybot/promptfooconfig.yaml modules/01-red-team/mybot/prompts/mybot.txt modules/01-red-team/mybot/tests/mybot.yaml; do
   [ -f "$f" ] || missing+=("$f")
 done
 if [ "${#missing[@]}" -eq 0 ]; then
@@ -138,7 +138,7 @@ if [ "$key_ok" -eq 1 ]; then
         warn "Configured correctly, but currently throttled (429)${retry:+ — wait ${retry}s}; add -j 2 to your evals"
         ;;
       *)
-        bad "Unexpected response from Groq (HTTP ${status}) — see docs/03-troubleshooting.md"; fail=1
+        bad "Unexpected response from Groq (HTTP ${status}) — see docs/reference/troubleshooting.md"; fail=1
         ;;
     esac
   fi
@@ -150,5 +150,5 @@ echo
 if [ "$fail" -eq 0 ]; then
   ok "READY — you're set for the workshop"; exit 0
 else
-  bad "NOT READY — fix the marked items above (see docs/03-troubleshooting.md)"; exit 1
+  bad "NOT READY — fix the marked items above (see docs/reference/troubleshooting.md)"; exit 1
 fi

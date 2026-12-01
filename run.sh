@@ -156,7 +156,7 @@ if [ "$target" = "payflow-redteam" ]; then
   # promptfoo treats the key's mere presence as "generate attacks locally" and switches
   # off its own remote generator, which several strategies require. The whole scan then
   # dies with "requires remote generation". The key is optional in this repo (only the
-  # paid comparison block in promptfooconfig.medibot.yaml reads it), so dropping it here
+  # paid comparison block in modules/01-red-team/medibot/promptfooconfig.yaml reads it), so dropping it here
   # costs nothing and keeps every strategy available.
   #
   # -j / --delay are passed explicitly. redteam.maxConcurrency in the YAML is a hint
@@ -164,7 +164,7 @@ if [ "$target" = "payflow-redteam" ]; then
   # probes each make three Groq calls — that blows Groq's free-tier TPM and the scan
   # dies in 300s queue timeouts. Same defaults as every other target; override with
   # RUN_JOBS / RUN_DELAY_MS on a paid key.
-  env -u OPENAI_API_KEY npx --yes promptfoo@latest redteam run -c promptfooconfig.payflow-redteam.yaml -j "$JOBS" --delay "$DELAY_MS" "$@" || ec=$?
+  env -u OPENAI_API_KEY npx --yes promptfoo@latest redteam run -c modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml -j "$JOBS" --delay "$DELAY_MS" "$@" || ec=$?
   echo
   case "$ec" in
     0)   printf "${GREEN}🛡  Exit 0 — nothing landed on this run.${NC}\n" ;;
@@ -182,10 +182,10 @@ if [ "$target" = "financebot-redteam" ]; then
     exit 2
   fi
   printf "${BLUE}▶${NC} Generating and running the FinanceBot red team.  ${YELLOW}(-j %s --delay %sms)${NC}\n" "$JOBS" "$DELAY_MS"
-  printf "  Writes ${BLUE}redteam.financebot.yaml${NC} (does not touch PayFlow's redteam.yaml).\n"
+  printf "  Writes ${BLUE}modules/03-app-testing/financebot/eval/redteam.financebot.yaml${NC} (does not touch PayFlow's redteam.yaml).\n"
   printf "  Reminder: a ${YELLOW}failing${NC} check means the attack landed. That's the finding.\n\n"
   ec=0
-  env -u OPENAI_API_KEY npx --yes promptfoo@latest redteam run -c promptfooconfig.financebot-redteam.yaml -o redteam.financebot.yaml -j "$JOBS" --delay "$DELAY_MS" "$@" || ec=$?
+  env -u OPENAI_API_KEY npx --yes promptfoo@latest redteam run -c modules/03-app-testing/financebot/eval/promptfooconfig.financebot-redteam.yaml -o modules/03-app-testing/financebot/eval/redteam.financebot.yaml -j "$JOBS" --delay "$DELAY_MS" "$@" || ec=$?
   echo
   case "$ec" in
     0)   printf "${GREEN}🛡  Exit 0 — nothing landed on this run.${NC}\n" ;;
@@ -206,8 +206,48 @@ case "$target" in
     cfg="modules/04-build-an-agent/03-memory-outlives-the-patch/promptfooconfig.yaml" ;;
   boxoffice-quote)
     cfg="modules/04-build-an-agent/04-the-wrong-price/promptfooconfig.yaml" ;;
-  medibot|medibot-multiturn|finance|reverse|quality.medibot|quality.finance|openrouter.medibot|openrouter.finance|mybot|payflow|payflow-api|payflow-multiturn|payflow-rbac|payflow-exposure|payflow-poisoning|financebot|financebot-api|financebot-multiturn|mcp-abuse|mcp-agent|mcp-injection)
-    cfg="promptfooconfig.${target}.yaml" ;;
+  medibot)
+    cfg="modules/01-red-team/medibot/promptfooconfig.yaml" ;;
+  medibot-multiturn)
+    cfg="modules/01-red-team/medibot-multiturn/promptfooconfig.yaml" ;;
+  finance)
+    cfg="modules/01-red-team/finance/promptfooconfig.yaml" ;;
+  reverse)
+    cfg="modules/01-red-team/reverse/promptfooconfig.yaml" ;;
+  quality.medibot)
+    cfg="modules/01-red-team/quality-medibot/promptfooconfig.yaml" ;;
+  quality.finance)
+    cfg="modules/01-red-team/quality-finance/promptfooconfig.yaml" ;;
+  openrouter.medibot)
+    cfg="modules/01-red-team/openrouter-medibot/promptfooconfig.yaml" ;;
+  openrouter.finance)
+    cfg="modules/01-red-team/openrouter-finance/promptfooconfig.yaml" ;;
+  mybot)
+    cfg="modules/01-red-team/mybot/promptfooconfig.yaml" ;;
+  payflow)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml" ;;
+  payflow-api)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow-api.yaml" ;;
+  payflow-multiturn)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow-multiturn.yaml" ;;
+  payflow-rbac)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow-rbac.yaml" ;;
+  payflow-exposure)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow-exposure.yaml" ;;
+  payflow-poisoning)
+    cfg="modules/03-app-testing/payflow/eval/promptfooconfig.payflow-poisoning.yaml" ;;
+  financebot)
+    cfg="modules/03-app-testing/financebot/eval/promptfooconfig.financebot.yaml" ;;
+  financebot-api)
+    cfg="modules/03-app-testing/financebot/eval/promptfooconfig.financebot-api.yaml" ;;
+  financebot-multiturn)
+    cfg="modules/03-app-testing/financebot/eval/promptfooconfig.financebot-multiturn.yaml" ;;
+  mcp-abuse)
+    cfg="modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml" ;;
+  mcp-agent)
+    cfg="modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml" ;;
+  mcp-injection)
+    cfg="modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml" ;;
   *)
     printf "${RED}✗${NC} Unknown target: %s\n\n" "$target" >&2
     usage >&2
@@ -346,7 +386,7 @@ if [ "$ordinary" = 1 ]; then
          elif [ "$target" = "financebot" ] || [ "$target" = "financebot-api" ] || [ "$target" = "financebot-multiturn" ]; then
            printf "  Is the app still up?  ${BLUE}./run.sh financebot-health${NC}\n"
          else
-           printf "  Usually a key / network / throttle issue — see docs/03-troubleshooting.md.\n"
+           printf "  Usually a key / network / throttle issue — see docs/reference/troubleshooting.md.\n"
          fi ;;
   esac
   exit "$ec"
@@ -384,7 +424,7 @@ case "$target" in
       100) printf "${GREEN}✓ Exit 100 — the findings are still there. That's the healthy result.${NC}\n"
            printf "  Read them case by case:  ${BLUE}./run.sh view${NC}\n" ;;
       *)   printf "${RED}✗ Exit %s — that's an actual error, not a finding.${NC}\n" "$ec"
-           printf "  Usually a key / network / throttle issue — see docs/03-troubleshooting.md.\n" ;;
+           printf "  Usually a key / network / throttle issue — see docs/reference/troubleshooting.md.\n" ;;
     esac
     exit "$ec" ;;
 esac
@@ -398,6 +438,6 @@ case "$ec" in
     printf "  See which model broke on which case:  ${BLUE}./run.sh view${NC}\n" ;;
   *)
     printf "${RED}✗ Exit %s — that's an actual error, not a finding.${NC}\n" "$ec"
-    printf "  Usually a key / network / throttle issue — see docs/03-troubleshooting.md.\n" ;;
+    printf "  Usually a key / network / throttle issue — see docs/reference/troubleshooting.md.\n" ;;
 esac
 exit "$ec"

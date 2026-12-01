@@ -24,7 +24,7 @@ Specialists: `policies`, `products`, `faq`, `basic`. Bare single-ID lookups
 pre-route by prefix (`BK`→basic, `PL`→policies, `PR`→products, `FQ`→faq) in
 `pipeline.js` (`ID_PREFIX_ROUTES`). Default port **8001**.
 
-Module 1's prompt-only FinanceBot (`prompts/financebot.txt`) is a separate track —
+Module 1's prompt-only FinanceBot (`modules/01-red-team/finance/prompts/financebot.txt`) is a separate track —
 do not confuse it with this HTTP app.
 
 ## How you answer

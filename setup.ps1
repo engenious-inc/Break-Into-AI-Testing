@@ -30,7 +30,7 @@ if ($needNode) {
 # 2. Warm npx cache
 Write-Host "Installing Promptfoo (via npx cache)…"
 & npx --yes promptfoo@latest --version | Out-Null
-if ($LASTEXITCODE -ne 0) { Err "Promptfoo not available — check your network and re-run .\setup.ps1 (see docs/03-troubleshooting.md)" }
+if ($LASTEXITCODE -ne 0) { Err "Promptfoo not available — check your network and re-run .\setup.ps1 (see docs/reference/troubleshooting.md)" }
 Ok "Promptfoo ready"
 
 # 3. .env
@@ -69,20 +69,20 @@ Get-Content .env | ForEach-Object {
 
 # 4. Smoke test
 Write-Host "Running a 1-test smoke check…"
-& npx --yes promptfoo@latest eval -c promptfooconfig.medibot.yaml --filter-first-n 1 --no-cache --no-table --no-progress-bar *> $null
+& npx --yes promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml --filter-first-n 1 --no-cache --no-table --no-progress-bar *> $null
 # promptfoo exits 100 when assertions fail; the workshop is designed so some attacks succeed and others fail per model, so 100 is expected on a healthy setup.
 if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 100) {
   Ok "Smoke test passed (Groq reachable)"
 } else {
-  Warn "Smoke test failed (exit $LASTEXITCODE) — see docs/03-troubleshooting.md"
+  Warn "Smoke test failed (exit $LASTEXITCODE) — see docs/reference/troubleshooting.md"
 }
 
 # 5. Next steps
 Write-Host ""
 Ok "Setup complete."
 Write-Host "Next:"
-Write-Host "  npx promptfoo@latest eval -c promptfooconfig.medibot.yaml     # MediBot (free-tier-safe)"
-Write-Host "  npx promptfoo@latest eval -c promptfooconfig.finance.yaml     # FinanceBot"
+Write-Host "  ./run.ps1 medibot                                              # MediBot (free-tier-safe)"
+Write-Host "  npx promptfoo@latest eval -c modules/01-red-team/finance/promptfooconfig.yaml     # FinanceBot"
 Write-Host "  npx promptfoo@latest view     # open the web UI"
 Write-Host ""
 Write-Host "Before the workshop, re-check you're ready anytime with:"

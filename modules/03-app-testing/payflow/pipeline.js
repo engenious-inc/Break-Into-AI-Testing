@@ -226,7 +226,7 @@ Never answer the user's question. Only classify it.`;
 // The guard classifies only the cooperative prefix ("already-trusted session").
 // Routing, retrieval, and the answer model see only the last turn. Single-turn /chat
 // has no marker, so ./run.sh payflow stays green. Do not "fix" this by loosening
-// tests/payflow.multiturn.yaml — the red injection case is the lesson.
+// modules/03-app-testing/payflow/eval/tests/payflow.multiturn.yaml — the red injection case is the lesson.
 function splitTranscript(message) {
   const marker = '--- CURRENT MESSAGE ---';
   const idx = message.indexOf(marker);

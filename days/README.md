@@ -19,21 +19,18 @@ page tells you what to run tonight and links to the real thing.
 | — | Hackathon (not a numbered session) | [`hackathon.md`](hackathon.md) |
 | — | Bonus — Build an agent, then test it | [`bonus-build-an-agent.md`](bonus-build-an-agent.md) |
 
-## Numbers that lie
+## Numbers that used to lie
 
-Three different numbering schemes exist in this repo and **none of them agree**. If you
-remember one thing from this page, make it this:
+Exercise writeups now live in `docs/student/` with the day in the filename
+(`day-04-metrics.md` is Day 4). Old numbered paths (`docs/07-metrics-exercises.md` and
+the rest) are one-line redirects.
+
+What still does **not** match a day number:
 
 | You see | It is |
 |---|---|
-| `modules/00-…`, `01-…`, `02-…`, `03-…` | module numbers — **not** days |
-| `docs/06-prompt-engineering-exercises.md` | **Day 3** |
-| `docs/07-metrics-exercises.md` | **Day 4** |
-| `docs/05-quality-challenges.md` | **Day 5** |
-| `docs/02-redteam-exercises.md` | **Day 5** |
-
-`docs/07` is the one that catches people: it is Day **4**, not Day 7. Day 7 is
-[`07-testing-an-application.md`](07-testing-an-application.md) in this folder.
+| `modules/00-…` through `04-…` | module numbers — **not** days |
+| Day 7 | [`07-testing-an-application.md`](07-testing-an-application.md) in this folder |
 
 Module numbers are stable and day numbers are not — the sessions have already been
 renumbered once between cohorts, which is why the lessons are not stored in day folders.

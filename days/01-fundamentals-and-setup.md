@@ -15,9 +15,9 @@ Do not move on until preflight is green. Every later session assumes it.
 
 ## Read this
 
-- [`docs/01-quickstart.md`](../docs/01-quickstart.md) — the three-minute version
+- [`docs/student/day-01-quickstart.md`](../docs/student/day-01-quickstart.md) — the three-minute version
 - [`README.md`](../README.md) — the seven-item taxonomy of what makes AI hard to test
-- [`docs/03-troubleshooting.md`](../docs/03-troubleshooting.md) — when setup fights you
+- [`docs/reference/troubleshooting.md`](../docs/reference/troubleshooting.md) — when setup fights you
 
 ## Homework
 

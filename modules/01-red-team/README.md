@@ -4,16 +4,34 @@
 
 Break MediBot and FinanceBot, then hand the repetitive half of the job to an agent.
 
-Both are **prompt-only** — `prompts/medibot.txt` and `prompts/financebot.txt` plus an eval.
-There is no server to start and no chat window: `./run.sh medibot` / `./run.sh finance`, then
-`./run.sh view`. Applications with chat UIs are Module 3, and `./run.sh financebot` (the
-HarborWealth app on `:8001`) is a different target from `./run.sh finance` (this module's bot).
+Both are **prompt-only** — see `medibot/` and `finance/` below. There is no server to start
+and no chat window: `./run.sh medibot` / `./run.sh finance`, then `./run.sh view`.
+Applications with chat UIs are Module 3; `./run.sh financebot` (HarborWealth on `:8001`) is
+not `./run.sh finance`.
 
-Module 1's runnable artifacts live at the **repo root** (`prompts/`, `tests/`,
-`promptfooconfig.*.yaml`) — this directory is the teaching layer over them, so
-there is exactly one copy of every attack suite. Only lesson 04 ships its own
-triplet, because it runs three variants of one shipped assertion side by side
-(pre-fix, half-fixed, shipped) to isolate what each half of the fix contributes.
+## How this folder is organized
+
+Numbered directories are the lessons, in order: `01-manual-baseline/` through
+`04-grading-the-grader/`. The other directories are the bots you run. Each one is a
+triplet (config, prompts, tests). `ci-medibot/` is the GitHub Actions demo, not a class
+exercise. `04-grading-the-grader/` is a lesson that also contains its own triplet.
+
+## Eval suites (one folder = one triplet)
+
+| Folder | `./run.sh` target |
+|---|---|
+| `medibot/` | `medibot` |
+| `finance/` | `finance` |
+| `medibot-multiturn/` | `medibot-multiturn` |
+| `quality-medibot/` | `quality.medibot` |
+| `quality-finance/` | `quality.finance` |
+| `openrouter-medibot/` | `openrouter.medibot` |
+| `openrouter-finance/` | `openrouter.finance` |
+| `reverse/` | `reverse` (Day 3 exercise) |
+| `mybot/` | `mybot` (hackathon Challenge 3) |
+| `blackbox-onboard/` | `./run.sh chat onboardbot` (Day 6 — prompt only) |
+
+Lesson `04-grading-the-grader/` has its own triplet (three assertion variants side by side).
 
 ## Before you start
 
@@ -40,9 +58,9 @@ red-team run **exits 100**. Modules 0 and 2 use ordinary semantics (pass = good)
   leaked rule back as proof of a refusal. Verify it before teaching it with
   `./scripts/outcome-check.sh`.
 
-Then: `docs/02-redteam-exercises.md` (Act 2 — transfer to FinanceBot),
-`docs/05-quality-challenges.md` (bias / consistency / compliance / context / values),
-`docs/04-challenges.md` (the hackathon).
+Then: `docs/student/day-05-redteam-lab.md` (Act 2 — transfer to FinanceBot),
+`docs/student/day-05-quality.md` (bias / consistency / compliance / context / values),
+`docs/student/hackathon.md` (the hackathon).
 
 ## The 3-axis authoring convention
 

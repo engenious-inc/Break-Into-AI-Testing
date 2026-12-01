@@ -2,7 +2,7 @@
 
 The heaviest reading night in the course: eight lessons plus a debugger. Pace accordingly.
 
-> The exercises are in **[`docs/07-metrics-exercises.md`](../docs/07-metrics-exercises.md)**.
+> The exercises are in **[`docs/student/day-04-metrics.md`](../docs/student/day-04-metrics.md)**.
 > That `07` is a document number — this is Day **4**. Day 7 is
 > [`07-testing-an-application.md`](07-testing-an-application.md).
 

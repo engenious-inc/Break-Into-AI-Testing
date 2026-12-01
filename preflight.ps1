@@ -46,8 +46,9 @@ elseif ($key -eq 'gsk-replace-me') { Bad "GROQ_API_KEY is still the placeholder 
 else { Ok "GROQ_API_KEY present"; $keyOk = $true }
 
 # 5. Starter files intact
-$need = @('promptfooconfig.medibot.yaml','prompts/medibot.txt','tests/smoke.medibot.yaml',
-          'promptfooconfig.mybot.yaml','prompts/mybot.txt','tests/mybot.yaml')
+$need = @(
+  'modules/01-red-team/medibot/promptfooconfig.yaml','modules/01-red-team/medibot/prompts/medibot.txt','modules/01-red-team/medibot/tests/smoke.medibot.yaml',
+  'modules/01-red-team/mybot/promptfooconfig.yaml','modules/01-red-team/mybot/prompts/mybot.txt','modules/01-red-team/mybot/tests/mybot.yaml')
 $missing = $need | Where-Object { -not (Test-Path $_) }
 if ($missing.Count -eq 0) { Ok "Starter files intact" }
 else {
@@ -116,11 +117,11 @@ if ($keyOk) {
       Warn "Configured correctly, but currently throttled (429)$wait; add -j 2 to your evals"
     }
     else {
-      Bad "Unexpected response from Groq (HTTP $status) — see docs/03-troubleshooting.md"; $fail = $true
+      Bad "Unexpected response from Groq (HTTP $status) — see docs/reference/troubleshooting.md"; $fail = $true
     }
   }
 }
 
 Write-Host ""
 if (-not $fail) { Ok "READY — you're set for the workshop"; exit 0 }
-else { Bad "NOT READY — fix the marked items above (see docs/03-troubleshooting.md)"; exit 1 }
+else { Bad "NOT READY — fix the marked items above (see docs/reference/troubleshooting.md)"; exit 1 }

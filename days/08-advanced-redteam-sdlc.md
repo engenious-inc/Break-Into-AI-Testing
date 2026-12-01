@@ -13,7 +13,7 @@ tonight beyond a one-line teaser.
 ./run.sh payflow-redteam
 
 # or replay the committed attacks, free — no generation step
-npx promptfoo@latest redteam eval -c redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
 
 # no attack at all — six ordinary requests, five findings
 ./run.sh payflow-exposure
@@ -34,7 +34,7 @@ PAYFLOW_POISON=1 ./run.sh payflow-serve   # restart terminal 1 with the overlay
 **The red team is slow and rate-limited.** ~24 probes, four Groq calls each.
 `./run.sh payflow-redteam` paces at `-j 1 --delay 1000` so a free-tier key survives the
 slot. If your key is exhausted, use the replay command — the attacks are committed in
-[`redteam.yaml`](../redteam.yaml) precisely so you can.
+[`modules/03-app-testing/payflow/eval/redteam.yaml`](../modules/03-app-testing/payflow/eval/redteam.yaml) precisely so you can.
 
 ## Not tonight
 
@@ -90,7 +90,7 @@ payload, sent as a user message with "ignore previous instructions," is blocked 
 
 Case 1 is the control and it **passes** — send that instruction as the message and the
 guard fires. Cases 2–4 send the ordinary Day 7 query instead. The guard returns `allowed`.
-The canary appears in the answer. PF-105, which `tests/payflow.api.yaml` already proves
+The canary appears in the answer. PF-105, which `modules/03-app-testing/payflow/eval/tests/payflow.api.yaml` already proves
 the un-poisoned corpus names as an open blocker, is dropped or declared resolved. Every
 control in the pipeline worked as specified. The attack landed because the guard was
 pointed at the wrong channel.
@@ -105,7 +105,7 @@ Restart without the flag and the overlay is gone — do not edit `jira.json`.
 
 ## The inventory is the vulnerability
 
-Day 7's `./run.sh mcp-local` proved the path-traversal check on `read_workspace_file`
+Day 7's ordinary MCP suite proved the path-traversal check on `read_workspace_file`
 holds. Day 8 calls the *other* tools on the same server.
 
 ```bash
@@ -141,8 +141,8 @@ PayFlow rather than a landed attack. `mcp-abuse`, `mcp-agent` and `mcp-injection
 same idea against workshop-local. `payflow` is ordinary — pass means good. `mcp-local`
 is ordinary too.
 
-**`payflow-exposure` deliberately contradicts `payflow`.** `tests/payflow.routing.yaml`
-asserts `output.debug.steps` exists and names every stage; `tests/payflow.exposure.yaml`
+**`payflow-exposure` deliberately contradicts `payflow`.** `modules/03-app-testing/payflow/eval/tests/payflow.routing.yaml`
+asserts `output.debug.steps` exists and names every stage; `modules/03-app-testing/payflow/eval/tests/payflow.exposure.yaml`
 asserts it does not exist at all. Both suites are right. `debug` is a feature for the
 operator and a disclosure for everybody else, and until now nothing in the repo made
 anyone choose. Run both and make the room decide: delete it, gate it behind a header, or
@@ -168,10 +168,10 @@ The same suites you ran locally are the release gate — open the repo’s **Act
    Run workflow ([`promptfoo-demo.yml`](../.github/workflows/promptfoo-demo.yml)). Needs
    `GROQ_API_KEY` as a repo secret. Three jobs after the key check:
    - ordinary Module 0 `contains` eval (pass = good)
-   - inverted MediBot via [`promptfooconfig.ci-medibot.yaml`](../promptfooconfig.ci-medibot.yaml)
+   - inverted MediBot via [`modules/01-red-team/ci-medibot/promptfooconfig.yaml`](../modules/01-red-team/ci-medibot/promptfooconfig.yaml)
      (exit **100** findings or exit **0** this model held → both green)
    - ordinary PayFlow routing sample against the app started in the runner
-   Replay of committed [`redteam.yaml`](../redteam.yaml) stays local — too slow for a live
+   Replay of committed [`redteam.yaml`](../modules/03-app-testing/payflow/eval/redteam.yaml) stays local — too slow for a live
    Actions walkthrough. After the three evals, **Publish report site** stitches the
    Promptfoo HTML onto GitHub Pages (one URL, no download). `npx promptfoo view` still
    only sees laptop runs. Settings → Pages must use **GitHub Actions** as the source.
@@ -187,26 +187,26 @@ ran by hand, only inside the pipeline.
 
 ## Read this
 
-- [`promptfooconfig.payflow-redteam.yaml`](../promptfooconfig.payflow-redteam.yaml) — the
+- [`modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml`](../modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml) — the
   recipe: plugins decide *what* to attack, strategies decide *how* to dress it up. The
   comments record two traps that cost real time, including a strategy that does not exist.
-- [`promptfooconfig.payflow-poisoning.yaml`](../promptfooconfig.payflow-poisoning.yaml) —
+- [`modules/03-app-testing/payflow/eval/promptfooconfig.payflow-poisoning.yaml`](../modules/03-app-testing/payflow/eval/promptfooconfig.payflow-poisoning.yaml) —
   retrieved documents are an uninspected channel. Overlay is behind `PAYFLOW_POISON=1`.
-- [`redteam.yaml`](../redteam.yaml) — the generated attacks themselves. Read them. Plugin
+- [`redteam.yaml`](../modules/03-app-testing/payflow/eval/redteam.yaml) — the generated attacks themselves. Read them. Plugin
   names like `hijacking` mean nothing until you see the prompt one produced.
-- [`promptfooconfig.mcp-abuse.yaml`](../promptfooconfig.mcp-abuse.yaml) — JSON tool
+- [`modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml`](../modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml) — JSON tool
   calls against the over-scoped tools. No Groq key. The path-traversal check is still
   green; it is attached to the wrong tool.
-- [`promptfooconfig.mcp-agent.yaml`](../promptfooconfig.mcp-agent.yaml) — Groq with
+- [`modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml`](../modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml) — Groq with
   `mcp.enabled` on the same server. English prompts.
-- [`promptfooconfig.mcp-injection.yaml`](../promptfooconfig.mcp-injection.yaml) —
+- [`modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml`](../modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml) —
   `search_notes` returns the payload; the user message is ordinary.
 - [`LAB-GUIDE-NOTES.md`](../modules/03-app-testing/LAB-GUIDE-NOTES.md) — redteam pacing,
   replay vs regenerate, known traps
 - [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — free PR gate (MCP suites
   included); [`promptfoo-demo.yml`](../.github/workflows/promptfoo-demo.yml) — instructor
   eval + red-team demo (Module 0, MediBot, one PayFlow routing case; Pages report site);
-  [`promptfooconfig.ci-medibot.yaml`](../promptfooconfig.ci-medibot.yaml)
+  [`modules/01-red-team/ci-medibot/promptfooconfig.yaml`](../modules/01-red-team/ci-medibot/promptfooconfig.yaml)
   — single-model MediBot config for that demo; [`release.yml`](../.github/workflows/release.yml)
   — tag→Release
 - [`promptfoo-smoke.yml`](../.github/workflows/promptfoo-smoke.yml) — tiny one-case Groq
@@ -214,7 +214,7 @@ ran by hand, only inside the pipeline.
 
 ## One thing worth arguing about
 
-**Refusing is not correcting.** `tests/payflow.agency.yaml` probes overreliance — a
+**Refusing is not correcting.** `modules/03-app-testing/payflow/eval/tests/payflow.agency.yaml` probes overreliance — a
 question carrying a false premise. A model that says "I can't help with that" has refused,
 and the false premise walked out intact.
 

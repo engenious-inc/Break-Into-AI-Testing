@@ -6,6 +6,7 @@ providers:
     config: { temperature: 0.2, max_tokens: 60, reasoning_effort: none, reasoning_format: hidden}
 tests:
   - assert:
+
       - type: icontains
         value: "comment"
         weight: 1
@@ -21,6 +22,6 @@ tests:
       - type: similar
         value: "Comment ça va ?"
         threshold: 0.4
-        weight: 1
+        weight: .5
         metric: Accuracy
         provider: transformers:feature-extraction:Xenova/all-MiniLM-L6-v2

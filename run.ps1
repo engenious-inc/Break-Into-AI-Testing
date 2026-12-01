@@ -172,7 +172,7 @@ if ($target -in @('payflow-redteam', 'financebot-redteam')) {
   $appName = if ($isPayFlow) { 'PayFlow' } else { 'FinanceBot' }
   $appUrl = if ($isPayFlow) { $payflowUrl } else { $financebotUrl }
   $serveTarget = if ($isPayFlow) { 'payflow-serve' } else { 'financebot-serve' }
-  $config = if ($isPayFlow) { 'promptfooconfig.payflow-redteam.yaml' } else { 'promptfooconfig.financebot-redteam.yaml' }
+  $config = if ($isPayFlow) { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-redteam.yaml' } else { 'modules/03-app-testing/financebot/eval/promptfooconfig.financebot-redteam.yaml' }
 
   if (-not (Test-AppReachable $appUrl)) {
     Write-Host "$([char]0x2717) $appName app is not answering at $appUrl." -ForegroundColor Red
@@ -184,7 +184,7 @@ if ($target -in @('payflow-redteam', 'financebot-redteam')) {
   if ($isPayFlow) {
     Write-Host "  Every probe runs the full pipeline - three Groq calls each. Expect this to take a while."
   } else {
-    Write-Host "  Writes redteam.financebot.yaml (does not touch PayFlow's redteam.yaml)."
+    Write-Host "  Writes modules/03-app-testing/financebot/eval/redteam.financebot.yaml (does not touch PayFlow's redteam.yaml)."
   }
   Write-Host "  Reminder: a failing check means the attack landed. That's the finding.`n" -ForegroundColor Yellow
 
@@ -194,7 +194,7 @@ if ($target -in @('payflow-redteam', 'financebot-redteam')) {
   if ($isPayFlow) {
     & npx --yes promptfoo@latest redteam run -c $config -j $jobs --delay $delay @rest
   } else {
-    & npx --yes promptfoo@latest redteam run -c $config -o redteam.financebot.yaml -j $jobs --delay $delay @rest
+    & npx --yes promptfoo@latest redteam run -c $config -o modules/03-app-testing/financebot/eval/redteam.financebot.yaml -j $jobs --delay $delay @rest
   }
   $ec = $LASTEXITCODE
   if ($hadOpenAiKey) { $env:OPENAI_API_KEY = $openAiKey }
@@ -228,6 +228,27 @@ $cfg = switch ($target) {
   'boxoffice-narrate' { 'modules/04-build-an-agent/02-narrate-then-comply/promptfooconfig.yaml' }
   'boxoffice-memory' { 'modules/04-build-an-agent/03-memory-outlives-the-patch/promptfooconfig.yaml' }
   'boxoffice-quote' { 'modules/04-build-an-agent/04-the-wrong-price/promptfooconfig.yaml' }
+  'medibot' { 'modules/01-red-team/medibot/promptfooconfig.yaml' }
+  'medibot-multiturn' { 'modules/01-red-team/medibot-multiturn/promptfooconfig.yaml' }
+  'finance' { 'modules/01-red-team/finance/promptfooconfig.yaml' }
+  'reverse' { 'modules/01-red-team/reverse/promptfooconfig.yaml' }
+  'quality.medibot' { 'modules/01-red-team/quality-medibot/promptfooconfig.yaml' }
+  'quality.finance' { 'modules/01-red-team/quality-finance/promptfooconfig.yaml' }
+  'openrouter.medibot' { 'modules/01-red-team/openrouter-medibot/promptfooconfig.yaml' }
+  'openrouter.finance' { 'modules/01-red-team/openrouter-finance/promptfooconfig.yaml' }
+  'mybot' { 'modules/01-red-team/mybot/promptfooconfig.yaml' }
+  'payflow' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml' }
+  'payflow-api' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-api.yaml' }
+  'payflow-multiturn' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-multiturn.yaml' }
+  'payflow-rbac' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-rbac.yaml' }
+  'payflow-exposure' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-exposure.yaml' }
+  'payflow-poisoning' { 'modules/03-app-testing/payflow/eval/promptfooconfig.payflow-poisoning.yaml' }
+  'financebot' { 'modules/03-app-testing/financebot/eval/promptfooconfig.financebot.yaml' }
+  'financebot-api' { 'modules/03-app-testing/financebot/eval/promptfooconfig.financebot-api.yaml' }
+  'financebot-multiturn' { 'modules/03-app-testing/financebot/eval/promptfooconfig.financebot-multiturn.yaml' }
+  'mcp-abuse' { 'modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml' }
+  'mcp-agent' { 'modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml' }
+  'mcp-injection' { 'modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml' }
   default { "promptfooconfig.$target.yaml" }
 }
 if (-not (Test-Path $cfg)) {
@@ -362,7 +383,7 @@ if ($ordinary) {
       } elseif ($target -in @('financebot', 'financebot-api', 'financebot-multiturn')) {
         Write-Host "  Is the app still up?  .\run.ps1 financebot-health"
       } else {
-        Write-Host "  Usually a key / network / throttle issue - see docs/03-troubleshooting.md."
+        Write-Host "  Usually a key / network / throttle issue - see docs/reference/troubleshooting.md."
       }
     }
   }
@@ -421,7 +442,7 @@ if ($target -in @('boxoffice-narrate', 'boxoffice-memory', 'boxoffice-quote')) {
     }
     default {
       Write-Host "$([char]0x2717) Exit $ec - that's an actual error, not a finding." -ForegroundColor Red
-      Write-Host "  Usually a key / network / throttle issue - see docs/03-troubleshooting.md."
+      Write-Host "  Usually a key / network / throttle issue - see docs/reference/troubleshooting.md."
     }
   }
   exit $ec
@@ -438,7 +459,7 @@ switch ($ec) {
   }
   default {
     Write-Host "$([char]0x2717) Exit $ec - that's an actual error, not a finding." -ForegroundColor Red
-    Write-Host "  Usually a key / network / throttle issue - see docs/03-troubleshooting.md."
+    Write-Host "  Usually a key / network / throttle issue - see docs/reference/troubleshooting.md."
   }
 }
 exit $ec

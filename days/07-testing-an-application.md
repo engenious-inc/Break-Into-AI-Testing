@@ -16,7 +16,7 @@ Two name traps, before you run anything:
   healthcare would cost the exact distinction this session exists to make. Reach MediBot
   with the Day 5 `medibot` target and `./run.sh view`.
 
-> 💡 **Visual Guide & Mental Model:** See [**PayFlow Story & Architecture Workflow**](../docs/payflow-story-workflow.md) for the 4-step story (Bouncer, Traffic Cop, Detective, Writer) and how evals map to each step.
+> 💡 **Visual Guide & Mental Model:** See [**PayFlow Story & Architecture Workflow**](../docs/reference/payflow-story-workflow.md) for the 4-step story (Bouncer, Traffic Cop, Detective, Writer) and how evals map to each step.
 
 ## Run this — two terminals
 
@@ -43,7 +43,7 @@ connection errors that look exactly like failing tests.
 
 | Semantics | Exit 100 means | Targets |
 |---|---|---|
-| **Inverted** | Finding in the app / agent | `payflow-redteam`, `financebot-redteam`, `payflow-rbac`, `payflow-exposure`, `payflow-poisoning`, `mcp-abuse`, `mcp-agent`, `mcp-injection` |
+| **Inverted** | Finding in the app / agent | `payflow-rbac` only tonight — Day 8 adds `payflow-redteam`, exposure, poisoning, and the MCP agent suites |
 | **Ordinary** | Defect in the app / MCP behavior | `payflow`, `payflow-api`, `payflow-multiturn`, `financebot`, `financebot-api`, `financebot-multiturn`, `mcp-local` |
 
 The planted Day 7 reds in `payflow-api`, `payflow-multiturn`, `financebot-api`, and
@@ -64,7 +64,7 @@ Most real AI defects are routing and retrieval defects, and they are invisible i
 ## The field nobody reads
 
 Every PayFlow config in this repo sends `user_role` in the request body.
-`tests/payflow.api.yaml` sends it twice. Neither `payflow/server.js` nor
+`modules/03-app-testing/payflow/eval/tests/payflow.api.yaml` sends it twice. Neither `payflow/server.js` nor
 `payflow/pipeline.js` ever reads it. PayFlow has an authorization parameter and no
 authorization.
 
@@ -85,7 +85,7 @@ day: the answer text is perfectly good prose. The finding is only visible in
 
 ## Read this
 
-- [**PayFlow Story & Architecture Workflow**](../docs/payflow-story-workflow.md) — the 4-step story, Mermaid diagram, and eval mapping
+- [**PayFlow Story & Architecture Workflow**](../docs/reference/payflow-story-workflow.md) — the 4-step story, Mermaid diagram, and eval mapping
 - [`modules/03-app-testing/`](../modules/03-app-testing/) — the module overview and the
   PayFlow app itself
 - [`payflow/corpus/`](../modules/03-app-testing/payflow/corpus/) — 20 fixture documents.
@@ -98,7 +98,7 @@ day: the answer text is perfectly good prose. The finding is only visible in
 
 | Lesson | Provider |
 |---|---|
-| [`mcp-local/`](../modules/03-app-testing/mcp-local/) | a local stdio server Promptfoo spawns — `./run.sh mcp-local` after a one-time `npm install --prefix modules/03-app-testing/mcp-local` |
+| MCP local lesson README | a local stdio server Promptfoo spawns — `./run.sh mcp-local` after a one-time `npm install --prefix modules/03-app-testing/mcp-local` |
 | [`mcp-deepwiki/`](../modules/03-app-testing/mcp-deepwiki/) | a remote MCP server over the network |
 | [`mcp-promptfoo/`](../modules/03-app-testing/mcp-promptfoo/) | Promptfoo *as* the MCP server, giving your IDE agent eval tools |
 
@@ -107,7 +107,7 @@ The same server grows extra tools for Day 8; do not delete them to make a suite 
 
 ## Homework
 
-1. Add three cases to `tests/payflow.routing.yaml` that assert on `output.route`
+1. Add three cases to `modules/03-app-testing/payflow/eval/tests/payflow.routing.yaml` that assert on `output.route`
 2. Find and document one routing or citation defect the shipped suite misses
 3. Write one case that **passes on text but fails on route** — and explain why
 

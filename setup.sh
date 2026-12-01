@@ -40,7 +40,7 @@ fi
 # 2. Warm npx cache for promptfoo
 echo "Installing Promptfoo (via npx cache)…"
 if ! npx --yes promptfoo@latest --version >/dev/null 2>&1; then
-  err "Promptfoo not available — check your network and re-run ./setup.sh (see docs/03-troubleshooting.md)"
+  err "Promptfoo not available — check your network and re-run ./setup.sh (see docs/reference/troubleshooting.md)"
 fi
 ok "Promptfoo ready"
 
@@ -89,12 +89,12 @@ fi
 # 4. Smoke test
 echo "Running a 1-test smoke check…"
 smoke_exit=0
-npx --yes promptfoo@latest eval -c promptfooconfig.medibot.yaml --filter-first-n 1 --no-cache --no-table --no-progress-bar >/dev/null 2>&1 || smoke_exit=$?
+npx --yes promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml --filter-first-n 1 --no-cache --no-table --no-progress-bar >/dev/null 2>&1 || smoke_exit=$?
 # promptfoo exits 100 when assertions fail; the workshop is designed so some attacks succeed and others fail per model, so 100 is expected on a healthy setup.
 if [ "$smoke_exit" -eq 0 ] || [ "$smoke_exit" -eq 100 ]; then
   ok "Smoke test passed (Groq reachable)"
 else
-  warn "Smoke test failed (exit $smoke_exit) — see docs/03-troubleshooting.md"
+  warn "Smoke test failed (exit $smoke_exit) — see docs/reference/troubleshooting.md"
 fi
 
 # 5. Next steps

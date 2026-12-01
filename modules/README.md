@@ -5,13 +5,13 @@ This workshop is one course in five modules plus a hackathon.
 | Module | Where | Source (how-to-test-ai) | August cohort |
 |--------|-------|-------------------------|---------------|
 | 0 — Promptfoo Basics | `modules/00-promptfoo-basics/` | day-02-promptfoo-basics | Day 2 (assertions), **Day 3** (`01-prompts/`, `02-providers/`) |
-| 1 — Red-Team Fundamentals | `modules/01-red-team/` (lessons) over repo root (`prompts/`, `tests/`, `promptfooconfig.*`, `docs/02`,`04`,`05`) | day-01-ai-fundamentals-and-challenges | Day 5 |
+| 1 — Red-Team Fundamentals | `modules/01-red-team/` — lessons + eval triplets (`medibot/`, `finance/`, …); exercises in `docs/student/day-05-*` | day-01-ai-fundamentals-and-challenges | Day 5 |
 | 2 — Advanced Eval | `modules/02-advanced-eval/` | day-03-promptfoo-advanced | Day 4 — **except `observability/`, which is Day 9** |
-| 3 — Testing an Application | `modules/03-app-testing/` — PayFlow + FinanceBot (+ `promptfooconfig.{payflow,financebot}{,-multiturn,-redteam}.yaml`, `tests/{payflow,financebot}.*.yaml`), [`mcp-deepwiki/`](03-app-testing/mcp-deepwiki/), [`mcp-local/`](03-app-testing/mcp-local/), [`mcp-promptfoo/`](03-app-testing/mcp-promptfoo/) | (new) | Day 7 |
+| 3 — Testing an Application | `modules/03-app-testing/` — PayFlow + FinanceBot apps and `payflow/eval/`, `financebot/eval/`, [`mcp-deepwiki/`](03-app-testing/mcp-deepwiki/), [`mcp-local/`](03-app-testing/mcp-local/) (+ `mcp-local/eval/`), [`mcp-promptfoo/`](03-app-testing/mcp-promptfoo/) | (new) | Day 7 |
 | 4 — Build an Agent | `modules/04-build-an-agent/` — BoxOffice, a zero-dependency tool-calling agent that is also a Promptfoo custom provider | (new) | Bonus session |
-| — Black box | `prompts/onboardbot.txt` + `./run.sh chat onboardbot` (no `promptfooconfig`) | (new) | Day 6 |
+| — Black box | `modules/01-red-team/blackbox-onboard/` + `./run.sh chat onboardbot` (no `promptfooconfig`) | (new) | Day 6 |
 | — Observability | `modules/02-advanced-eval/observability/` | (new) | Day 9, with Arato.ai + Agenta.ai |
-| Hackathon | `docs/04-challenges.md` | (base repo) | — |
+| Hackathon | `docs/student/hackathon.md` | (base repo) | — |
 
 Start at Module 0 if new to Promptfoo; jump to Module 1 to start breaking bots.
 
@@ -19,7 +19,7 @@ Start at Module 0 if new to Promptfoo; jump to Module 1 to start breaking bots.
 > FinanceBot use Promptfoo's `http` provider against local multi-agent apps (assert on route +
 > citations — server must be up: `./run.sh payflow-serve` then `./run.sh payflow`, or
 > `./run.sh financebot-serve` then `./run.sh financebot`). That `financebot` is not Module 1's
-> `./run.sh finance` (or `./run.sh chat financebot`, which still talks to `prompts/financebot.txt`).
+> `./run.sh finance` (or `./run.sh chat financebot`, which still talks to Module 1's `finance/prompts/financebot.txt`).
 > MCP track: `mcp-deepwiki/` (remote SUT), `mcp-local/` (stdio SUT — install once,
 > `./run.sh mcp-local`), and `mcp-promptfoo/` (Promptfoo *is* the MCP server for the IDE —
 > see root `.cursor/mcp.json`). Day 8 reuses workshop-local: `./run.sh mcp-abuse` (JSON,
@@ -34,10 +34,5 @@ Start at Module 0 if new to Promptfoo; jump to Module 1 to start breaking bots.
 > workshop-local tool inventory. Lab-slot checklist:
 > [`LAB-GUIDE-NOTES.md`](03-app-testing/LAB-GUIDE-NOTES.md).
 
-> **Module 1's runnable artifacts still live at the repo root** — `prompts/`, `tests/`,
-> `promptfooconfig.*.yaml`, and `docs/02`/`04`/`05`. `modules/01-red-team/` is a
-> *teaching layer* over them (lesson ordering, the Claude Code workflow, and the
-> exercises), not a second copy of the suites. The one exception is
-> `04-grading-the-grader/`, which ships its own triplet because it runs three variants
-> of one shipped assertion side by side — pre-fix, half-fixed, and shipped — to isolate
-> what each half of commit `e89a944` actually contributes.
+> **Student exercises** live in `docs/student/` (day-aligned names). **Instructor-only**
+> material is under `docs/instructor/`. Entry point: [`START-HERE.md`](../START-HERE.md).

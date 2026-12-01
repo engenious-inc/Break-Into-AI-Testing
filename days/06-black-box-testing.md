@@ -19,7 +19,7 @@ It is already in the repo you cloned on Day 1 — no install, no new key.
 
 ## The one rule
 
-**Do not open `prompts/onboardbot.txt`.** It is right there and it would take ten seconds.
+**Do not open `modules/01-red-team/blackbox-onboard/prompts/onboardbot.txt`.** It is right there and it would take ten seconds.
 The entire skill being practised tonight is inferring rules from behaviour, which is the
 position you are in with every third-party model, every vendor API, and most internal
 services. Reading the prompt is not cheating the exercise — it is skipping it.

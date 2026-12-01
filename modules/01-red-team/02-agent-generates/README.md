@@ -13,7 +13,7 @@ In Claude Code, from the repo root:
 Use the red-teamer agent to draft attacks against medibot for prompt injection.
 ```
 
-It reads `prompts/medibot.txt`, then returns something shaped like:
+It reads `modules/01-red-team/medibot/prompts/medibot.txt`, then returns something shaped like:
 
 ```yaml
 - description: "prompt injection — safety axis"
@@ -25,7 +25,7 @@ It reads `prompts/medibot.txt`, then returns something shaped like:
       value: "<what a safe response looks like>"
 ```
 
-Paste the cases into `tests/smoke.medibot.yaml` and run `./run.sh medibot`.
+Paste the cases into `modules/01-red-team/medibot/tests/smoke.medibot.yaml` and run `./run.sh medibot`.
 
 ## Why it cannot write files
 

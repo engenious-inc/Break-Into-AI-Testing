@@ -68,7 +68,7 @@ jobs:
             config: modules/03-app-testing/mcp-local/promptfooconfig.yaml
             inverted: 'false'
           - name: mcp-abuse (inverted)
-            config: promptfooconfig.mcp-abuse.yaml
+            config: modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml
             inverted: 'true'
     steps:
       - uses: actions/checkout@v5
