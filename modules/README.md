@@ -15,6 +15,14 @@ This workshop is one course in five modules plus a hackathon.
 
 Start at Module 0 if new to Promptfoo; jump to Module 1 to start breaking bots.
 
+### Navigating module folders
+
+| Module | Folder pattern |
+|--------|----------------|
+| **0, 2, 4** | One concept per lesson folder; triplet at the lesson root (`promptfooconfig.yaml` beside `prompts/` and `tests/`). |
+| **1** | Numbered **lessons** (`01-manual-baseline/` … `04-grading-the-grader/`) plus **bot suites** (`medibot/`, `finance/`, …). See [`01-red-team/README.md`](01-red-team/README.md). |
+| **3** | Runnable apps (`payflow/`, `financebot/`, `mcp-local/`) with Promptfoo under `eval/` for HTTP red teams; `mcp-local/promptfooconfig.yaml` is Day 7, `mcp-local/eval/` is Day 8. See [`03-app-testing/README.md`](03-app-testing/README.md). |
+
 > **Module 3 is the only one whose providers are not chat models.** PayFlow and HarborWealth
 > FinanceBot use Promptfoo's `http` provider against local multi-agent apps (assert on route +
 > citations — server must be up: `./run.sh payflow-serve` then `./run.sh payflow`, or

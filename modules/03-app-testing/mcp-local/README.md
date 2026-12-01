@@ -40,6 +40,12 @@ Or from the repo root:
 
 No `GROQ_API_KEY` — every assert here is deterministic.
 
+### Day 8 (same server, different folder)
+
+Inverted tool-abuse suites are **`eval/promptfooconfig.{abuse,agent,injection}.yaml`**, not
+this file. From the repo root: `./run.sh mcp-abuse`, `./run.sh mcp-agent`,
+`./run.sh mcp-injection`. See [Module 3 README](../README.md) for the full MCP table.
+
 ## The provider block
 
 ```yaml

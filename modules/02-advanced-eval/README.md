@@ -10,6 +10,10 @@ marked per lesson.
 
 Run any lesson: `npx promptfoo@latest eval -c modules/02-advanced-eval/<path>/promptfooconfig.yaml`
 
+Each lesson is one folder with the triplet at the root (`promptfooconfig.yaml`, `prompts/`,
+`tests/`). Exception: `debugger/` stages configs under `1_basic/`, `2_moderate/`,
+`3_advance/`.
+
 ## Lessons
 - `weights-and-metrics/` — multiple assertions with `weight:` + named `metric:` + test
   `threshold:`. Its README documents the verified threshold rule (`>=`, not `>`) and why

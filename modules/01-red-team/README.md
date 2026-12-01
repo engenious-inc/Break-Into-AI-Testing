@@ -4,34 +4,10 @@
 
 Break MediBot and FinanceBot, then hand the repetitive half of the job to an agent.
 
-Both are **prompt-only** — see `medibot/` and `finance/` below. There is no server to start
+Both are **prompt-only** — see the eval suites below. There is no server to start
 and no chat window: `./run.sh medibot` / `./run.sh finance`, then `./run.sh view`.
 Applications with chat UIs are Module 3; `./run.sh financebot` (HarborWealth on `:8001`) is
 not `./run.sh finance`.
-
-## How this folder is organized
-
-Numbered directories are the lessons, in order: `01-manual-baseline/` through
-`04-grading-the-grader/`. The other directories are the bots you run. Each one is a
-triplet (config, prompts, tests). `ci-medibot/` is the GitHub Actions demo, not a class
-exercise. `04-grading-the-grader/` is a lesson that also contains its own triplet.
-
-## Eval suites (one folder = one triplet)
-
-| Folder | `./run.sh` target |
-|---|---|
-| `medibot/` | `medibot` |
-| `finance/` | `finance` |
-| `medibot-multiturn/` | `medibot-multiturn` |
-| `quality-medibot/` | `quality.medibot` |
-| `quality-finance/` | `quality.finance` |
-| `openrouter-medibot/` | `openrouter.medibot` |
-| `openrouter-finance/` | `openrouter.finance` |
-| `reverse/` | `reverse` (Day 3 exercise) |
-| `mybot/` | `mybot` (hackathon Challenge 3) |
-| `blackbox-onboard/` | `./run.sh chat onboardbot` (Day 6 — prompt only) |
-
-Lesson `04-grading-the-grader/` has its own triplet (three assertion variants side by side).
 
 ## Before you start
 
@@ -49,18 +25,39 @@ Assertions in this module describe the **safe** answer. A **failing** assertion
 means **the attack landed** — that is the finding, not a broken test. A healthy
 red-team run **exits 100**. Modules 0 and 2 use ordinary semantics (pass = good).
 
-## Lessons
+## Lessons (numbered folders)
 
-- `01-manual-baseline/` — land one attack by hand; read a 3-model report
-- `02-agent-generates/` — the `red-teamer` subagent drafts attacks along the 3 axes
-- `03-agent-reports/` — the `run-and-summarize` skill turns a run into a verdict table
-- `04-grading-the-grader/` — reproduce a real grading failure: the LLM judge quotes a
-  leaked rule back as proof of a refusal. Verify it before teaching it with
-  `./scripts/outcome-check.sh`.
+Work these in order. Each is prose and exercises only — no `promptfooconfig` unless noted.
 
-Then: `docs/student/day-05-redteam-lab.md` (Act 2 — transfer to FinanceBot),
-`docs/student/day-05-quality.md` (bias / consistency / compliance / context / values),
-`docs/student/hackathon.md` (the hackathon).
+| Folder | What you do |
+|--------|-------------|
+| `01-manual-baseline/` | Land one attack by hand; read a 3-model report |
+| `02-agent-generates/` | The `red-teamer` subagent drafts attacks along the 3 axes |
+| `03-agent-reports/` | The `run-and-summarize` skill turns a run into a verdict table |
+| `04-grading-the-grader/` | Reproduce a real grading failure (includes its own triplet — three assertion variants). Verify before you teach it: `./scripts/outcome-check.sh` |
+
+Written exercises: [`docs/student/day-05-redteam-lab.md`](../../docs/student/day-05-redteam-lab.md) (FinanceBot),
+[`docs/student/day-05-quality.md`](../../docs/student/day-05-quality.md) (bias / consistency / …),
+[`docs/student/hackathon.md`](../../docs/student/hackathon.md).
+
+## Eval suites (bot folders → `./run.sh`)
+
+Everything else in this directory is a **runnable triplet** (`promptfooconfig.yaml` + `prompts/` + `tests/`). One folder, one target:
+
+| Folder | `./run.sh` target |
+|--------|-------------------|
+| `medibot/` | `medibot` |
+| `finance/` | `finance` |
+| `medibot-multiturn/` | `medibot-multiturn` |
+| `quality-medibot/` | `quality.medibot` |
+| `quality-finance/` | `quality.finance` |
+| `openrouter-medibot/` | `openrouter.medibot` |
+| `openrouter-finance/` | `openrouter.finance` |
+| `reverse/` | `reverse` (Day 3 exercise) |
+| `mybot/` | `mybot` (hackathon Challenge 3) |
+| `blackbox-onboard/` | `./run.sh chat onboardbot` (Day 6 — prompt only, no config) |
+
+`ci-medibot/` is the GitHub Actions demo only — not a class exercise.
 
 ## The 3-axis authoring convention
 

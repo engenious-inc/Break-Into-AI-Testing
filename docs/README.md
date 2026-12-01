@@ -1,6 +1,6 @@
 # Docs
 
-Student exercises are in [`student/`](student/). Lookup pages (which bot is which, exit codes, troubleshooting) are in [`reference/`](reference/). Host notes, speaker cards, and answer keys are in [`instructor/`](instructor/).
+Student exercises are in [`student/`](student/). Lookup pages (which bot is which, exit codes, troubleshooting) are in [`reference/`](reference/). Host notes, speaker cards, and answer keys are in [`instructor/`](instructor/), including [`instructor/cohort-dry-run.md`](instructor/cohort-dry-run.md).
 
 Start at [`START-HERE.md`](../START-HERE.md).
 

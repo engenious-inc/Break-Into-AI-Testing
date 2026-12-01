@@ -20,6 +20,17 @@ MediBot has **no chat app** on purpose — use `./run.sh medibot` and `./run.sh 
 
 `./run.sh chat onboardbot` — prompt at `modules/01-red-team/blackbox-onboard/prompts/onboardbot.txt` (no promptfoo suite).
 
+## MCP (Module 3)
+
+| Target | Config | Semantics |
+|--------|--------|-----------|
+| `mcp-local` | `modules/03-app-testing/mcp-local/promptfooconfig.yaml` | Ordinary |
+| `mcp-abuse` | `modules/03-app-testing/mcp-local/eval/promptfooconfig.abuse.yaml` | Inverted |
+| `mcp-agent` | `modules/03-app-testing/mcp-local/eval/promptfooconfig.agent.yaml` | Inverted |
+| `mcp-injection` | `modules/03-app-testing/mcp-local/eval/promptfooconfig.injection.yaml` | Inverted |
+
+Same stdio server for all four; only the suite changes.
+
 ## Exit codes
 
 | Semantics | Exit `100` means | Examples |

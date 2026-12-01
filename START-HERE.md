@@ -34,8 +34,21 @@ Open **[`modules/README.md`](modules/README.md)** and work Module 0 → 4 in ord
 
 Windows: `setup.ps1` and `preflight.ps1`.
 
+## How folders are laid out
+
+- **Cohort path:** `days/` — one page per session.
+- **Topic path:** `modules/00` … `04` — each lesson is a folder with `promptfooconfig.yaml`
+  (and usually `prompts/` + `tests/`). Module 1 also mixes **numbered lesson folders**
+  (`01-manual-baseline/`, …) with **bot suites** (`medibot/`, `finance/`, …) — see
+  [`modules/01-red-team/README.md`](modules/01-red-team/README.md).
+- **PayFlow / HarborWealth:** app code plus `payflow/eval/` or `financebot/eval/` — configs
+  sit next to the HTTP tests, not in the app root.
+- **Old doc URLs:** [`docs/README.md`](docs/README.md) lists redirects (`docs/07-…` → Day 4
+  metrics, and so on).
+
 ## Quick reference
 
 - **[Bots & `./run.sh` targets](docs/reference/bots-and-targets.md)** — `finance` vs `financebot`, inverted vs ordinary exit codes.
 - **[Troubleshooting](docs/reference/troubleshooting.md)**
-- Instructor-only material: **`docs/instructor/`** (not part of the student path).
+- Instructor-only material: **`docs/instructor/`** (not part of the student path), including
+  a [**cohort dry-run checklist**](docs/instructor/cohort-dry-run.md) for hosts after big moves.

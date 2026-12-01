@@ -27,6 +27,11 @@ prose.
 > - **There is no MediBot app, on purpose.** Module 1's MediBot stays a prompt; giving it a
 >   server and a chat UI would clone PayFlow into healthcare and blur the prompt-vs-application
 >   line this module exists to draw. Reach MediBot with `./run.sh medibot` and `./run.sh view`.
+>
+> - **MCP: one server, two config locations.** Day 7 happy path:
+>   `mcp-local/promptfooconfig.yaml` → `./run.sh mcp-local`. Day 8 inverted suites sit in
+>   `mcp-local/eval/` → `./run.sh mcp-abuse`, `mcp-agent`, `mcp-injection`. Same stdio server;
+>   you never hand-pick YAML paths — only the `./run.sh` target changes.
 
 ## The app: PayFlow GenAI demo
 
