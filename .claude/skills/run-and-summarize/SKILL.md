@@ -5,7 +5,10 @@ description: Run a Promptfoo eval for a config and produce the day-01-style refl
 
 # run-and-summarize
 
-1. Run: `npx promptfoo@latest eval -c <config> -o ./pf-latest.json`.
+1. From the repo root, run with free-tier pacing: `./run.sh <target> -o ./pf-latest.json`
+   when the config has a `./run.sh` target (`./run.sh --list`), otherwise
+   `npx promptfoo@latest eval -c <config> -j 1 --delay 2000 -o ./pf-latest.json`.
+   Exit 100 is not a failure of this step; read the file either way.
 2. Read `./pf-latest.json`. For each test × provider, record pass/fail, latency, and
    a one-line "key difference" vs the other providers.
 3. Emit a Markdown table with one column per provider the run actually used

@@ -20,6 +20,9 @@ The runner applies the repo's free-tier pacing (`RUN_JOBS=1`,
 Exit 100 depends on the challenge: it is a finding in BREAK IT, but a defect to fix in
 FIX IT and BUILD IT.
 
+The **workshop-tutor** skill (`.claude/skills/workshop-tutor/`) can explain a confusing
+run or nudge you toward a fix. It gives hints, not finished attacks.
+
 ---
 
 ## Challenge 1 — 🔓 BREAK IT

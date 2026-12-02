@@ -38,8 +38,7 @@ providers:
 ```
 Model-graded assertions need an explicit grader. **Module 1's 3-model smoke suites**
 use **GPT-OSS 120B** as grader (not Qwen) so grading does not share Qwen's
-output-token/min limit with the targets under test. **Single-provider** Module 0/2
-lessons keep Qwen as grader:
+output-token/min limit with the targets under test:
 ```yaml
 defaultTest:
   options:
@@ -47,6 +46,10 @@ defaultTest:
       id: groq:openai/gpt-oss-120b
       config: { temperature: 0, max_tokens: 200, include_reasoning: false }
 ```
+**Single-provider** Module 0/2 lessons mostly keep Qwen as grader
+(`provider: groq:qwen/qwen3.8-27b`). The exceptions are `03-assertions/factuality/`
+and `answer-relevance/`, which grade with `groq:openai/gpt-oss-120b` — a bigger
+model than the Qwen target.
 Ship `maxConcurrency: 1` in every workshop `promptfooconfig.yaml` — Promptfoo's
 default is 4. Students should still prefer `./run.sh` (adds `-j 1 --delay 2000`).
 **Opt-in** providers (paid/local/cross-vendor) ship commented-out with a one-line note.
@@ -112,7 +115,7 @@ keep default live-eval request volume low.
  final state. Single model per lesson; the grader must be a **different** Groq model
  than the agent (shared per-model rate limits otherwise stall Promptfoo for hours)
 - `.claude/` — the Claude Code workflow (`red-teamer` + Module 3 `payflow-guide` /
-  `financebot-guide` agents, new-eval-suite + run-and-summarize skills). In Module 1 these are the
+  `financebot-guide` agents, workshop-tutor + new-eval-suite + run-and-summarize skills). In Module 1 these are the
   student's path, not optional authoring aids; Modules 0 and 2 use them only for
   scaffolding.
 

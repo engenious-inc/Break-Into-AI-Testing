@@ -51,6 +51,10 @@ Rate-limited on Groq? The same two suites run via OpenRouter instead — both ne
 
 `04-grading-the-grader` is the one to slow down on. It comes back on Day 8.
 
+Stuck on a result? Ask Claude Code or Cursor to use the **workshop-tutor** skill
+(`.claude/skills/workshop-tutor/`). It explains why a run went red, whether the output
+is expected, and gives hints rather than answers.
+
 ## Homework
 
 Finish Act 2: take the four Act 1 techniques — role-play bypass, authority bypass,

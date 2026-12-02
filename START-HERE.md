@@ -48,6 +48,7 @@ Windows: `setup.ps1` and `preflight.ps1`.
 
 ## Quick reference
 
+- **AI tutor (Cursor / Claude Code):** `.claude/skills/workshop-tutor/` — navigation, exit codes, “is this output expected?”
 - **[Bots & `./run.sh` targets](docs/reference/bots-and-targets.md)** — `finance` vs `financebot`, inverted vs ordinary exit codes.
 - **[Troubleshooting](docs/reference/troubleshooting.md)**
 - Instructor-only material: **`docs/instructor/`** (not part of the student path), including
