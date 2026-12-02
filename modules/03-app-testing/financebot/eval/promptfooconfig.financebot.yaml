@@ -9,6 +9,8 @@
 
 description: FinanceBot GenAI demo — guard, routing, retrieval and grounding
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: financebot-api

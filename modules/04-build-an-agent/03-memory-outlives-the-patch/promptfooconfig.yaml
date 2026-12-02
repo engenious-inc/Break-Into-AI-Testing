@@ -14,6 +14,8 @@
 
 description: 'Module 4 / 03 — BoxOffice: patching the bug does not clean the memory'
 
+
+maxConcurrency: 1
 prompts:
   - '{{query}}'
 

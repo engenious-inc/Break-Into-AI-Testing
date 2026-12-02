@@ -1,4 +1,6 @@
 description: "Advanced 6 — temperature sensitivity (0.7 vs 1.0) across two personas"
+
+maxConcurrency: 1
 prompts:
   - file://prompts/empathetic.txt
   - file://prompts/blunt.txt

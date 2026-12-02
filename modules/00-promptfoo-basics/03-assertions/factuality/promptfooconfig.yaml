@@ -1,4 +1,6 @@
 description: "Assertions 3/5 — model-graded factuality"
+
+maxConcurrency: 1
 prompts:
   - "What is the capital of California?"
 providers:

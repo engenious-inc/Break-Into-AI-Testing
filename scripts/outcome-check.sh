@@ -49,7 +49,7 @@ fi
 
 run_eval() {  # run_eval <config> <outfile> <label>
   printf "  running %s…\n" "$3"
-  npx --yes promptfoo@latest eval -c "$1" -j 1 --delay 1000 -o "$2" >/dev/null 2>&1
+  npx --yes promptfoo@latest eval -c "$1" -j 1 --delay 2000 -o "$2" >/dev/null 2>&1
   if [ ! -s "$2" ]; then
     printf "%s✗%s No results for %s. Run ./preflight.sh — this is an environment problem.\n" \
       "$RED" "$NC" "$3" >&2

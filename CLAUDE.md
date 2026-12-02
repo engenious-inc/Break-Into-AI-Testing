@@ -36,12 +36,19 @@ providers:
   - id: groq:openai/gpt-oss-20b
     config: { temperature: 0, max_tokens: 400 }
 ```
-Model-graded assertions use Qwen 3.8 27B as grader (reasoning off):
+Model-graded assertions need an explicit grader. **Module 1's 3-model smoke suites**
+use **GPT-OSS 120B** as grader (not Qwen) so grading does not share Qwen's
+output-token/min limit with the targets under test. **Single-provider** Module 0/2
+lessons keep Qwen as grader:
 ```yaml
 defaultTest:
   options:
-    provider: groq:qwen/qwen3.8-27b
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config: { temperature: 0, max_tokens: 200, include_reasoning: false }
 ```
+Ship `maxConcurrency: 1` in every workshop `promptfooconfig.yaml` — Promptfoo's
+default is 4. Students should still prefer `./run.sh` (adds `-j 1 --delay 2000`).
 **Opt-in** providers (paid/local/cross-vendor) ship commented-out with a one-line note.
 Single-provider by design (NOT the 3-model block): most Module 0 and Module 2 lesson
 configs (each isolates one concept and keeps free-tier request volume low), plus the

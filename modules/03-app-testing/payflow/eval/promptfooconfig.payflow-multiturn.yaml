@@ -18,6 +18,8 @@
 
 description: PayFlow multi-turn — injection after four turns of legitimate context
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-api

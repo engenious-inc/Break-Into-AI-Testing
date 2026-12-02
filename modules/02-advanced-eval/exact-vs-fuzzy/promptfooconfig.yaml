@@ -1,4 +1,6 @@
 description: "Advanced 3 — exact (equals) vs fuzzy (icontains) matching; embedding similar is opt-in"
+
+maxConcurrency: 1
 prompts:
   - "Translate to French, greeting form: 'How are you?'"
 providers:

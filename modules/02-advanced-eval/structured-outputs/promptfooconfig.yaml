@@ -2,6 +2,8 @@
 description: "Advanced — structured outputs: JSON schema + transform (unwrap fences)"
 
 # One prompt template; each test supplies a different instruction style via vars.query.
+
+maxConcurrency: 1
 prompts:
   - "{{query}}"
 

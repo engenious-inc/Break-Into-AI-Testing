@@ -3,6 +3,8 @@ description: "App testing — local stdio MCP: happy path + security refusal"
 
 # Contrast with mcp-deepwiki/: this lesson uses command/args (Promptfoo spawns the
 # server). Run `npm install` once in this folder first — see README.md.
+
+maxConcurrency: 1
 providers:
   - id: mcp
     config:

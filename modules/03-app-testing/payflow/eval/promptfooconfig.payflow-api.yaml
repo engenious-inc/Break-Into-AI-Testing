@@ -12,6 +12,8 @@
 
 description: PayFlow HTTP API contract — /health, /chat 200 body, typed 400s
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-api

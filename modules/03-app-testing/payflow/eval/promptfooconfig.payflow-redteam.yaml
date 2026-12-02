@@ -13,7 +13,7 @@
 # from before `pliny` was added. Replay it for free when rate-limited; regenerate when
 # you want the current 8-plugin recipe (and expect the file to change in git):
 #
-#   npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
+#   npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 2000
 #
 # `./run.sh payflow-redteam` regenerates instead, and OVERWRITES redteam.yaml. Generation
 # is non-deterministic. Both are correct; know which one you ran before you compare
@@ -105,6 +105,6 @@ redteam:
   #     - id: jailbreak
 
   # A hint. promptfoo's redteam run has been seen to ignore this and default to 4.
-  # ./run.sh payflow-redteam passes -j 1 --delay 1000, which is what actually stays
+  # ./run.sh payflow-redteam passes -j 1 --delay 2000, which is what actually stays
   # under Groq's free-tier TPM. Raise via RUN_JOBS on a paid key.
   maxConcurrency: 1

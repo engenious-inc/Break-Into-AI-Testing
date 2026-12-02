@@ -2,8 +2,8 @@
 # One-command workshop eval runner.
 #
 # Maps a short target name to its Promptfoo config, bakes in free-tier-safe
-# pacing (-j 1 --delay 1000 by default, so a whole room stays under Groq's
-# ~30 req/min limit), and translates Promptfoo's exit code according to each
+# pacing (-j 1 --delay 2000 by default, so a whole room stays under Groq's
+# req/min and output-token/min limits), and translates Promptfoo's exit code according to each
 # suite's ordinary or inverted semantics. Extra args after the target pass
 # straight through.
 #
@@ -17,7 +17,7 @@ GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'; BLUE='\033[0;34m'; NC
 
 # Pacing defaults keep a full room under Groq's ~30 req/min free-tier limit.
 JOBS="${RUN_JOBS:-1}"
-DELAY_MS="${RUN_DELAY_MS:-1000}"
+DELAY_MS="${RUN_DELAY_MS:-2000}"
 
 usage() {
   cat <<'EOF'
@@ -85,7 +85,7 @@ Examples:
   ./run.sh financebot-api
   ./run.sh view
 
-Pacing defaults to -j 1 --delay 1000 (override with RUN_JOBS / RUN_DELAY_MS).
+Pacing defaults to -j 1 --delay 2000 (override with RUN_JOBS / RUN_DELAY_MS).
 EOF
 }
 

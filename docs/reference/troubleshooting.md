@@ -30,21 +30,29 @@ No. That lesson fails **on purpose**: `groq:openai/gpt-oss-20b` prefixes its vis
 Your `OPENAI_API_KEY` in `.env` is missing or wrong. Verify at <https://platform.openai.com/api-keys>, then re-run `npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml`.
 
 ### `429 Rate limit` from OpenAI
-You're being throttled on the per-minute request limit. Wait a few seconds and re-run, or lower concurrency:
-```bash
-npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml -j 1
-```
+You're being throttled on the per-minute request limit. Wait a few seconds and re-run, or serialize with `./run.sh` (same as below).
 
 ### Groq eval hangs or times out (free-tier rate limit)
-Groq's free tier allows ~30 requests/min per key. promptfoo runs 4 calls concurrently by default, so it can burst past that — calls queue and may hit the request timeout, which looks like a hang. Serialize the run so it stays under the limit:
+Groq's free tier limits **requests per minute** and **output tokens per minute** per
+model. Promptfoo's **default concurrency is 4** when you call `npx promptfoo eval`
+without flags — that bursts past the limit and can look like a hang or a multi-minute
+backoff (especially when the **llm-rubric grader** shares the same model as a target).
+
+**Always prefer the wrapper:**
 ```bash
-npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml -j 2   # or -j 1 for one call at a time
+./run.sh medibot    # -j 1 --delay 2000 baked in
 ```
-Or space the calls out — with or without lowering concurrency — with `--delay` (milliseconds between calls):
+
+If you call promptfoo directly, match the repo defaults (configs also set `maxConcurrency: 1`):
 ```bash
-npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml -j 1 --delay 1000
+npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml -j 1 --delay 2000
 ```
-A single default run (3 models × the curated subset) is small enough to finish in seconds this way. If it still stalls, you may have exhausted the key's daily quota — wait for the reset or use a fresh key. If you widen the matrix by uncommenting the extra Groq models, expect throttling on the free tier — use `-j 1 --delay 1000` (what `./run.sh` already does) or paid keys.
+
+Optional override: `RUN_DELAY_MS=3000 ./run.sh medibot` for a crowded room.
+
+Module 1's 3-model suites grade with **GPT-OSS 120B**, not Qwen, so rubric calls do not
+compete with Qwen cells for the same output-token bucket. If it still stalls, wait for
+Groq's window to reset or use the OpenRouter fallback configs (`openrouter.*` targets).
 
 ### PayFlow & generated red team
 
@@ -70,9 +78,9 @@ Bust the cache:
 defaults to **4 concurrent** probes and ignores YAML `maxConcurrency`. Four PayFlow
 requests is twelve Groq calls at once — that blows the free-tier **6000 TPM** cap, not
 just the ~30 req/min request cap. Use `./run.sh payflow-redteam` (passes `-j 1 --delay
-1000`), or if you call promptfoo yourself:
+2000`), or if you call promptfoo yourself:
 ```bash
-npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 2000
 ```
 
 **`Invalid strategy(s): multilingual`.** Not a real strategy in current promptfoo. Use

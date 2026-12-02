@@ -31,6 +31,8 @@
 
 description: 'PayFlow hidden context exposure — LLM08:2026 in the 200 body'
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-exposure

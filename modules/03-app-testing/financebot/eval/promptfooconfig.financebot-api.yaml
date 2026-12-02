@@ -10,6 +10,8 @@
 
 description: FinanceBot HTTP API contract — /health, /chat 200 body, planted defects
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: financebot-api

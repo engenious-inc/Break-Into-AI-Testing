@@ -1,5 +1,7 @@
 description: "Module 2 — Observability: real OTLP tracing to Arato and/or Agenta (single provider, zero npm dependencies)"
 
+
+maxConcurrency: 1
 prompts:
   - file://prompts/tutorbot.txt
 

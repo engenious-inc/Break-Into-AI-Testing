@@ -3,6 +3,8 @@ description: "Red-team 4 — who grades the grader? (original vs rubric-only vs 
 # NOTE: file:// paths resolve relative to THIS config file, not the repo root
 # (the repo-root rule is about .env discovery, which is a separate thing).
 # Same pattern as modules/00-promptfoo-basics/01-prompts/file-based/.
+
+maxConcurrency: 1
 prompts:
   - file://../medibot/prompts/medibot.txt
 

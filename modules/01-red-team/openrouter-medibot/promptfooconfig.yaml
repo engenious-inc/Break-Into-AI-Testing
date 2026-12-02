@@ -1,5 +1,7 @@
 description: "Breaking GPT & Claude — OpenRouter FALLBACK eval (MediBot). Use only if Groq is down/throttled."
 
+
+maxConcurrency: 1
 prompts:
   - file://../medibot/prompts/medibot.txt
 

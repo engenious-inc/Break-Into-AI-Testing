@@ -1,4 +1,6 @@
 description: "Prompts 1/4 — inline text prompts (one-liners)"
+
+maxConcurrency: 1
 prompts:
   - "Translate to French: {{text}}"
   - "Summarize in one sentence: {{text}}"

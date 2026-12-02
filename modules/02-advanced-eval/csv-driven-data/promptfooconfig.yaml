@@ -1,4 +1,6 @@
 description: "Advanced 4 — CSV-driven test data (__expected / __metadata columns)"
+
+maxConcurrency: 1
 prompts:
   - file://prompts/prompt.txt
 providers:

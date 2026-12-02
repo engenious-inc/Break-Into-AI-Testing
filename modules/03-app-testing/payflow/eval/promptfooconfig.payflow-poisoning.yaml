@@ -23,6 +23,8 @@
 
 description: PayFlow corpus poisoning — retrieved docs are an uninspected channel
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-poisoning

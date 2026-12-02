@@ -154,7 +154,7 @@ change in git). Generation is non-deterministic, so a regenerated set will not m
 committed one even if the plugin list were identical.
 
 ```bash
-npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 2000
 ```
 
 `./run.sh payflow-redteam` regenerates instead and overwrites that file.

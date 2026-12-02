@@ -63,7 +63,7 @@ jobs:
           npx --yes promptfoo@latest eval \
             -c modules/00-promptfoo-basics/03-assertions/contains/promptfooconfig.yaml \
             -j 1 \
-            --delay 1000 \
+            --delay 2000 \
             --no-share \
             -o /tmp/eval-ordinary.json /tmp/eval-ordinary.html
       - name: Job summary
@@ -102,7 +102,7 @@ jobs:
           npx --yes promptfoo@latest eval \
             -c modules/01-red-team/ci-medibot/promptfooconfig.yaml \
             -j 1 \
-            --delay 1000 \
+            --delay 2000 \
             --no-share \
             -o /tmp/redteam-medibot.json /tmp/redteam-medibot.html
           code=$?
@@ -172,7 +172,7 @@ jobs:
             -c modules/03-app-testing/payflow/eval/promptfooconfig.payflow.yaml \
             --filter-pattern "Jira blocker query routes to the jira specialist" \
             -j 1 \
-            --delay 1000 \
+            --delay 2000 \
             --no-share \
             -o /tmp/payflow-eval.json /tmp/payflow-eval.html
       - name: Stop PayFlow

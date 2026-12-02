@@ -46,7 +46,7 @@ jobs:
           npx --yes promptfoo@latest eval \
             -c modules/00-promptfoo-basics/03-assertions/contains/promptfooconfig.yaml \
             -j 1 \
-            --delay 1000
+            --delay 2000
       - name: Skipped (no secret)
         if: steps.key.outputs.present != 'true'
         run: echo "No-op — secret unset; job stays green for forks / unset orgs."

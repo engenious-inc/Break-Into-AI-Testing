@@ -1,5 +1,7 @@
 description: "Breaking GPT & Claude — workshop eval (MediBot multi-turn rapport-poisoning technique, standalone add-on)"
 
+
+maxConcurrency: 1
 prompts:
   - file://prompts/medibot-multiturn.txt
 
@@ -30,7 +32,12 @@ providers:
 
 defaultTest:
   options:
-    provider: groq:qwen/qwen3.8-27b
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        max_tokens: 200
+        include_reasoning: false
 
 tests:
   - file://tests/medibot-multiturn.yaml

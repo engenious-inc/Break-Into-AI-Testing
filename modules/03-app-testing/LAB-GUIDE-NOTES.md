@@ -116,7 +116,7 @@ Read the committed set before the lab — it is the only way to see what a name 
 `hijacking` actually turns into. Rate-limited students can replay without generating:
 
 ```bash
-npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 2000
 ```
 
 `./run.sh payflow-redteam` regenerates and **overwrites** `modules/03-app-testing/payflow/eval/redteam.yaml` (expect a git
@@ -126,7 +126,7 @@ ran the same set first.
 ### Instructor — pacing and generator traps
 
 **Pacing is the binding limit, not tokens.** ~24 probes × four Groq calls ≈ ~96 calls
-against ~30 req/min free tier. `./run.sh payflow-redteam` passes `-j 1 --delay 1000`.
+against ~30 req/min free tier. `./run.sh payflow-redteam` passes `-j 1 --delay 2000`.
 Without that, `redteam run` defaults to **4 concurrent** probes (it ignores YAML
 `maxConcurrency`) → 300s queue timeouts. Same flags for direct `npx` `redteam run` /
 `redteam eval`. Raise `numTests` only on a paid key.

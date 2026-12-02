@@ -1,8 +1,8 @@
 # Cohort dry-run (host checklist)
 
 Quick smoke path after a layout or dependency change. Run from the **repository root**
-with a valid `.env` (`GROQ_API_KEY`). Expect Groq free-tier pacing (`-j 1 --delay 1000` is
-the default in `./run.sh`).
+with a valid `.env` (`GROQ_API_KEY`). Expect Groq free-tier pacing (`-j 1 --delay 2000` is the default in `./run.sh`).
+Module 1 suites grade with GPT-OSS 120B so rubrics do not share Qwen's output-token cap.
 
 ## Automated gates (no API spend)
 

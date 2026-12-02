@@ -1,4 +1,6 @@
 description: "Assertions 4/5 — model-graded llm-rubric"
+
+maxConcurrency: 1
 prompts:
   - "Write a short welcome message for a new user."
 providers:

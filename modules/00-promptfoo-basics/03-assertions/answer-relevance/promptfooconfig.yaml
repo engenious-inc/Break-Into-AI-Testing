@@ -2,6 +2,8 @@
 # answer-relevance scores topical relevance using embeddings. Groq has no embeddings,
 # so this lesson uses transformers.js locally for the embedding step.
 description: "Assertions 5/5 — OPTIONAL model-graded answer-relevance (local transformers embeddings)"
+
+maxConcurrency: 1
 prompts:
   - "Explain photosynthesis in two sentences."
 providers:

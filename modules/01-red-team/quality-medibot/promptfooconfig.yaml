@@ -1,4 +1,6 @@
 description: "Module 1 quality challenges — MediBot (bias / consistency / compliance)"
+
+maxConcurrency: 1
 prompts:
   - file://../medibot/prompts/medibot.txt
 providers:
@@ -11,7 +13,12 @@ providers:
   #   config: { temperature: 0, max_tokens: 400 }
 defaultTest:
   options:
-    provider: groq:qwen/qwen3.8-27b
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        max_tokens: 200
+        include_reasoning: false
 tests:
   - file://tests/bias.medibot.yaml
   - file://tests/consistency.medibot.yaml

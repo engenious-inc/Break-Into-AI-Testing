@@ -114,7 +114,7 @@ if ($keyOk) {
       try { $ra = $exResp.Headers['Retry-After'] } catch { $ra = $null }
       if ($ra -is [array]) { $ra = $ra[0] }
       $wait = if ($ra) { " — wait ${ra}s" } else { "" }
-      Warn "Configured correctly, but currently throttled (429)$wait; add -j 2 to your evals"
+      Warn "Configured correctly, but currently throttled (429)$wait; use .\run.ps1 (RUN_JOBS=1 RUN_DELAY_MS=2000)"
     }
     else {
       Bad "Unexpected response from Groq (HTTP $status) — see docs/reference/troubleshooting.md"; $fail = $true

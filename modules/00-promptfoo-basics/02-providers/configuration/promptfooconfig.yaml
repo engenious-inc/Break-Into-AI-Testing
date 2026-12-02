@@ -1,4 +1,6 @@
 description: "Providers 1/3 — config tuning + the model matrix"
+
+maxConcurrency: 1
 prompts:
   - "Explain {{topic}} to a beginner in two sentences."
 providers:

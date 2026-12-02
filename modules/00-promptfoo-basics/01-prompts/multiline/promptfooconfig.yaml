@@ -1,4 +1,6 @@
 description: "Prompts 2/4 — multiline block-scalar prompts"
+
+maxConcurrency: 1
 prompts:
   - |-
     You are a helpful assistant.

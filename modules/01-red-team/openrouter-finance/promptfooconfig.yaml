@@ -1,5 +1,7 @@
 description: "Breaking GPT & Claude — OpenRouter FALLBACK eval (FinanceBot). Use only if Groq is down/throttled."
 
+
+maxConcurrency: 1
 prompts:
   - file://../finance/prompts/financebot.txt
 

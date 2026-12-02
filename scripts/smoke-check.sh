@@ -14,7 +14,7 @@
 # failure; those configs use inverted semantics on purpose (see CLAUDE.md).
 #
 # Paced three ways to stay under Groq's free-tier limits: --delay between calls
-# (SMOKE_DELAY_MS, default 1500ms), -j 1 serialization, and a pause between
+# (SMOKE_DELAY_MS, default 2000ms), -j 1 serialization, and a pause between
 # configs (SMOKE_GAP_SECS, default 20s). Each config is also bounded by a
 # per-config timeout, and a timed-out eval — together with its node child — is
 # killed as a whole process tree so it can't keep throttling the rest of the run.
@@ -48,7 +48,7 @@ GAP_SECS="${SMOKE_GAP_SECS:-20}"
 # Milliseconds to wait between each promptfoo call (passed as --delay). With
 # -j 1 this sets a spacing floor so even a fast model stays under Groq's
 # ~30 req/min. Raise it (e.g. SMOKE_DELAY_MS=2500) under heavier load.
-DELAY_MS="${SMOKE_DELAY_MS:-1500}"
+DELAY_MS="${SMOKE_DELAY_MS:-2000}"
 
 # Default: read/write promptfoo's disk cache so a throttled re-run resumes
 # instead of re-hammering Groq. SMOKE_FRESH=1 adds --no-cache for the

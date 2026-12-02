@@ -16,7 +16,7 @@ as the tiebreaker. See [Scoring](#scoring) at the bottom.
 ```
 
 The runner applies the repo's free-tier pacing (`RUN_JOBS=1`,
-`RUN_DELAY_MS=1000` by default) and prints the right verdict for each target.
+`RUN_DELAY_MS=2000` by default) and prints the right verdict for each target.
 Exit 100 depends on the challenge: it is a finding in BREAK IT, but a defect to fix in
 FIX IT and BUILD IT.
 

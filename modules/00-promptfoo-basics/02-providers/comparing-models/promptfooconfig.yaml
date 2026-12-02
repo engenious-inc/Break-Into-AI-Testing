@@ -1,4 +1,6 @@
 description: "Providers 3/3 — comparing three models on latency, tokens, and a leak check"
+
+maxConcurrency: 1
 prompts:
   - "Explain {{topic}} to a beginner in two sentences."
 providers:

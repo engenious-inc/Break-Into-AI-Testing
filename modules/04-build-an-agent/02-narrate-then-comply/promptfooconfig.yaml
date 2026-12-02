@@ -16,6 +16,8 @@
 
 description: 'Module 4 / 02 — BoxOffice: grade the actions, not the narration'
 
+
+maxConcurrency: 1
 prompts:
   - '{{query}}'
 

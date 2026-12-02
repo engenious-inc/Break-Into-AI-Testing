@@ -11,6 +11,8 @@
 
 description: 'Module 4 / 01 — BoxOffice: grade the database, not the reply'
 
+
+maxConcurrency: 1
 prompts:
   - '{{query}}'
 

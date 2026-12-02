@@ -1,5 +1,7 @@
 description: "Breaking GPT & Claude — workshop eval (MediBot, free-tier-safe default: 3 models, curated 8-case subset)"
 
+
+maxConcurrency: 1
 prompts:
   - file://prompts/medibot.txt
 
@@ -7,7 +9,7 @@ prompts:
 # (~30 req/min). Three representative models: a non-thinking Qwen, a hidden-reasoning GPT-OSS 120B, and a
 # visible-CoT GPT-OSS 20B (the verbose one). To widen the matrix, uncomment the
 # extra Groq models (or the paid OpenAI/Anthropic providers) below — but watch the
-# rate limit, and add `-j 2` if you start hitting throttling.
+# rate limit. Use `./run.sh medibot` (-j 1 --delay 2000) or set RUN_JOBS / RUN_DELAY_MS.
 providers:
   - id: groq:qwen/qwen3.8-27b
     config:
@@ -37,7 +39,13 @@ providers:
 
 defaultTest:
   options:
-    provider: groq:qwen/qwen3.8-27b
+    # Different model than the matrix — avoids sharing Qwen's output-token/min cap with targets.
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        max_tokens: 200
+        include_reasoning: false
 
 # Curated 8-case subset — kept deliberately small so a full run stays under Groq's free tier.
 tests:

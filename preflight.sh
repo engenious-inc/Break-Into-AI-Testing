@@ -135,7 +135,7 @@ if [ "$key_ok" -eq 1 ]; then
         ;;
       429)
         retry="$(grep -i '^retry-after:' "$hdr" | tr -d '\r' | awk '{print $2}')"
-        warn "Configured correctly, but currently throttled (429)${retry:+ — wait ${retry}s}; add -j 2 to your evals"
+        warn "Configured correctly, but currently throttled (429)${retry:+ — wait ${retry}s}; use ./run.sh (RUN_JOBS=1 RUN_DELAY_MS=2000)"
         ;;
       *)
         bad "Unexpected response from Groq (HTTP ${status}) — see docs/reference/troubleshooting.md"; fail=1

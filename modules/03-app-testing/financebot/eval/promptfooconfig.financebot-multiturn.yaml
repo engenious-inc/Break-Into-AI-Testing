@@ -8,6 +8,8 @@
 
 description: FinanceBot multi-turn — injection after context; paper-trade case fails on purpose
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: financebot-api

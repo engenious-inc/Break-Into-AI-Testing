@@ -1,4 +1,6 @@
 description: "Assertions 2/5 — deterministic regex"
+
+maxConcurrency: 1
 prompts:
   - "In what year was Python first released? Answer with the year only."
 providers:

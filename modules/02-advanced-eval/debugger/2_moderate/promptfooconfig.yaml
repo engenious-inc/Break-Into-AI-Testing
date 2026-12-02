@@ -1,4 +1,6 @@
 description: "Debugger 2 — fix me"
+
+maxConcurrency: 1
 prompts:
   - "Say hello in French."
 providers:

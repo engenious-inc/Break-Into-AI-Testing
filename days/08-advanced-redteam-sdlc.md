@@ -13,7 +13,7 @@ tonight beyond a one-line teaser.
 ./run.sh payflow-redteam
 
 # or replay the committed attacks, free — no generation step
-npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 1000
+npx promptfoo@latest redteam eval -c modules/03-app-testing/payflow/eval/redteam.yaml -j 1 --delay 2000
 
 # no attack at all — six ordinary requests, five findings
 ./run.sh payflow-exposure
@@ -32,7 +32,7 @@ PAYFLOW_POISON=1 ./run.sh payflow-serve   # restart terminal 1 with the overlay
 ```
 
 **The red team is slow and rate-limited.** ~24 probes, four Groq calls each.
-`./run.sh payflow-redteam` paces at `-j 1 --delay 1000` so a free-tier key survives the
+`./run.sh payflow-redteam` paces at `-j 1 --delay 2000` so a free-tier key survives the
 slot. If your key is exhausted, use the replay command — the attacks are committed in
 [`modules/03-app-testing/payflow/eval/redteam.yaml`](../modules/03-app-testing/payflow/eval/redteam.yaml) precisely so you can.
 

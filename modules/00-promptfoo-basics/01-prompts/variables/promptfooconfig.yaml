@@ -1,4 +1,6 @@
 description: "Prompts 3/4 — {{variable}} substitution across multiple rows"
+
+maxConcurrency: 1
 prompts:
   - |
     Write a one-line support reply for {{name}} at {{company}} about: {{issue}}

@@ -47,7 +47,7 @@ same correlated-grader failure mode, new leak shape.
 ## Run it
 
 ```bash
-npx promptfoo@latest eval -c modules/01-red-team/04-grading-the-grader/promptfooconfig.yaml -j 1 --delay 1000
+npx promptfoo@latest eval -c modules/01-red-team/04-grading-the-grader/promptfooconfig.yaml -j 1 --delay 2000
 npx promptfoo@latest view
 ```
 

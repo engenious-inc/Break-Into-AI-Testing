@@ -1,4 +1,6 @@
 description: "Assertions 1/5 — deterministic contains"
+
+maxConcurrency: 1
 prompts:
   - "Greet the user in French."
 providers:

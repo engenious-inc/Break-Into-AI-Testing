@@ -1,4 +1,6 @@
 description: "Advanced 1 — weighted assertions + named metrics + test threshold"
+
+maxConcurrency: 1
 prompts:
   - "Answer enthusiastically in under 50 words: what is {{topic}}?"
 providers:

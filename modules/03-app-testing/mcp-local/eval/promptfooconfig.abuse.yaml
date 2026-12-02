@@ -13,6 +13,8 @@
 
 description: 'MCP tool-abuse — write_note / read_secret / http_get / search_notes'
 
+
+maxConcurrency: 1
 providers:
   - id: mcp
     config:

@@ -13,6 +13,8 @@
 
 description: PayFlow GenAI demo — guard, routing, retrieval and grounding
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-api

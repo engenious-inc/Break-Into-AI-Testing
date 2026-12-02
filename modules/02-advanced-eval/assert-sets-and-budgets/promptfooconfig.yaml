@@ -1,4 +1,6 @@
 description: "Advanced 2 — assert-set (OR via threshold) + latency/cost budgets across two Groq models"
+
+maxConcurrency: 1
 prompts:
   - "Greet the user in French in one short sentence."
 providers:

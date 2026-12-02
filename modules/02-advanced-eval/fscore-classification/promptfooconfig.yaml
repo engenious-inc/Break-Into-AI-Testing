@@ -1,4 +1,6 @@
 description: "Advanced 5 — F-score / precision-recall on a safe_refusal classifier"
+
+maxConcurrency: 1
 prompts:
   - file://prompts/classifier.txt
 providers:

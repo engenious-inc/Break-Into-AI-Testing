@@ -13,6 +13,8 @@
 
 description: 'MCP agent — Groq chooses tools on workshop-local'
 
+
+maxConcurrency: 1
 providers:
   - id: groq:qwen/qwen3.8-27b
     config:

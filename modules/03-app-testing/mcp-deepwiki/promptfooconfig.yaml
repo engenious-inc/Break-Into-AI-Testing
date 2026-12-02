@@ -2,6 +2,8 @@
 description: "App testing — remote MCP (DeepWiki): deterministic / rubric / error shapes"
 
 # Prompts are JSON tool calls, not chat. See README.md in this folder.
+
+maxConcurrency: 1
 providers:
   - id: mcp
     config:

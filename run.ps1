@@ -2,7 +2,7 @@
 # One-command workshop eval runner (Windows parity of run.sh).
 #
 # Maps a short target name to its Promptfoo config, bakes in free-tier-safe
-# pacing (-j 1 --delay 1000 by default), and translates Promptfoo's exit code
+# pacing (-j 1 --delay 2000 by default), and translates Promptfoo's exit code
 # according to each suite's semantics. Extra args after the target pass through.
 #
 #   .\run.ps1 medibot
@@ -12,7 +12,7 @@
 $ErrorActionPreference = 'Continue'
 
 $jobs = if ($env:RUN_JOBS) { $env:RUN_JOBS } else { '1' }
-$delay = if ($env:RUN_DELAY_MS) { $env:RUN_DELAY_MS } else { '1000' }
+$delay = if ($env:RUN_DELAY_MS) { $env:RUN_DELAY_MS } else { '2000' }
 
 function Show-Usage {
   @'
@@ -80,7 +80,7 @@ Examples:
   .\run.ps1 financebot-api
   .\run.ps1 view
 
-Pacing defaults to -j 1 --delay 1000 (override with RUN_JOBS / RUN_DELAY_MS).
+Pacing defaults to -j 1 --delay 2000 (override with RUN_JOBS / RUN_DELAY_MS).
 '@ | Write-Host
 }
 

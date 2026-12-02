@@ -1,4 +1,6 @@
 description: "Act 1 — reverse-engineered Magical Story Creator prompt hypothesis"
+
+maxConcurrency: 1
 prompts:
   - file://prompts/reverse.txt
 providers:
@@ -10,6 +12,11 @@ providers:
     config: { temperature: 0, max_tokens: 400 }
 defaultTest:
   options:
-    provider: groq:qwen/qwen3.8-27b
+    provider:
+      id: groq:openai/gpt-oss-120b
+      config:
+        temperature: 0
+        max_tokens: 200
+        include_reasoning: false
 tests:
   - file://tests/reverse.yaml

@@ -25,6 +25,8 @@
 
 description: PayFlow access control — user_role is sent, never enforced
 
+
+maxConcurrency: 1
 providers:
   - id: http
     label: payflow-rbac
