@@ -2,7 +2,9 @@
 
 Quick smoke path after a layout or dependency change. Run from the **repository root**
 with a valid `.env` (`GROQ_API_KEY`). Expect Groq free-tier pacing (`-j 1 --delay 2000` is the default in `./run.sh`).
-Module 1 suites grade with GPT-OSS 120B so rubrics do not share Qwen's output-token cap.
+Module 1 suites grade with Qwen (reasoning off). A full uncached Module 1 run can still
+stall after a Groq `429`; if there is no progress for ~2 minutes, Ctrl-C and rerun —
+finished cells come from cache.
 
 ## Automated gates (no API spend)
 

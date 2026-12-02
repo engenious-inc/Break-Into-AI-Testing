@@ -78,7 +78,7 @@ green. The list of lessons that fail on purpose is in `CLAUDE.md` and
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | `401` with no other error | Not at repo root, or key missing | `cd` to root; `./preflight.sh` |
-| `429` / long stalls | Groq free-tier limits | `RUN_DELAY_MS=3000 ./run.sh …`; wait a minute |
+| No progress for ~2 min | Promptfoo waits for Groq's daily reset after a `429` | Ctrl-C and rerun; finished cells come from cache |
 | `ECONNREFUSED :8000/:8001` | App server not running | `./run.sh payflow-serve` in another terminal |
 | promptfoo refuses to start | Node older than 22.22 | Upgrade Node |
 | `type: cost` errors | Groq returns no cost | Expected; cost lives only in paid-provider blocks |

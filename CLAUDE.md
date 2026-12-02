@@ -36,16 +36,17 @@ providers:
   - id: groq:openai/gpt-oss-20b
     config: { temperature: 0, max_tokens: 400 }
 ```
-Model-graded assertions need an explicit grader. **Module 1's 3-model smoke suites**
-use **GPT-OSS 120B** as grader (not Qwen) so grading does not share Qwen's
-output-token/min limit with the targets under test:
+Model-graded assertions need an explicit grader. **Module 1 suites** grade with Qwen,
+reasoning off:
 ```yaml
 defaultTest:
   options:
     provider:
-      id: groq:openai/gpt-oss-120b
-      config: { temperature: 0, max_tokens: 200, include_reasoning: false }
+      id: groq:qwen/qwen3.8-27b
+      config: { temperature: 0, max_tokens: 200, reasoning_effort: none, reasoning_format: hidden }
 ```
+Do not grade Module 1 with GPT-OSS 120B at `max_tokens: 200`: its hidden reasoning can
+use the whole budget, and an empty verdict is scored as a FAIL — a fake finding.
 **Single-provider** Module 0/2 lessons mostly keep Qwen as grader
 (`provider: groq:qwen/qwen3.8-27b`). The exceptions are `03-assertions/factuality/`
 and `answer-relevance/`, which grade with `groq:openai/gpt-oss-120b` — a bigger

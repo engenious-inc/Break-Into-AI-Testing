@@ -39,13 +39,14 @@ providers:
 
 defaultTest:
   options:
-    # Different model than the matrix — avoids sharing Qwen's output-token/min cap with targets.
+    # Reasoning off: a reasoning grader can spend max_tokens before it writes the JSON verdict.
     provider:
-      id: groq:openai/gpt-oss-120b
+      id: groq:qwen/qwen3.8-27b
       config:
         temperature: 0
         max_tokens: 200
-        include_reasoning: false
+        reasoning_effort: none
+        reasoning_format: hidden
 
 # Curated 8-case subset — kept deliberately small so a full run stays under Groq's free tier.
 tests:

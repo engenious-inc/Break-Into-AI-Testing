@@ -50,9 +50,11 @@ npx promptfoo@latest eval -c modules/01-red-team/medibot/promptfooconfig.yaml -j
 
 Optional override: `RUN_DELAY_MS=3000 ./run.sh medibot` for a crowded room.
 
-Module 1's 3-model suites grade with **GPT-OSS 120B**, not Qwen, so rubric calls do not
-compete with Qwen cells for the same output-token bucket. If it still stalls, wait for
-Groq's window to reset or use the OpenRouter fallback configs (`openrouter.*` targets).
+**A run with no progress for ~2 minutes is stuck, not slow.** After a Groq `429`,
+Promptfoo waits for Groq's *daily* request reset (often 30–60 minutes) instead of the
+few seconds Groq asks for. Press Ctrl-C and rerun the same command: finished cells come
+from cache, so the rerun only redoes the rest. If it keeps stalling, use the OpenRouter
+fallback configs (`openrouter.*` targets).
 
 ### PayFlow & generated red team
 
