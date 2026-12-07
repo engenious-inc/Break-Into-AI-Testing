@@ -1,5 +1,4 @@
-# Example gate. Copy to .github/workflows to replay the corpus in CI.
-# It does not call a model.
+# Example gate: replays the talks/red-team-in-a-loop corpus. It does not call a model.
 #
 # On today's tape this job FAILS (exit 100) on purpose: four corpus rows are
 # still red (two trace leaks, two ungated emails). That is the gate working.

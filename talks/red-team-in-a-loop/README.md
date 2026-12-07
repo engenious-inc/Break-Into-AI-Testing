@@ -46,6 +46,8 @@ bash talks/red-team-in-a-loop/verify.sh
 
 **Replay** = no live API during `./run.sh talk`. The recording is real; you are not calling Groq from the stage script.
 
+**Slides:** `red-team-in-a-loop.pptx` (17 slides, speaker notes included). Each demo slide's top label names the `./run.sh talk --from N` step to switch to.
+
 ## What should happen (so you know it worked)
 
 | Step | What you should see |
