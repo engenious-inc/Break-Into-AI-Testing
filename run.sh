@@ -57,6 +57,8 @@ Targets:
   financebot-serve    Start the FinanceBot demo app on :8001 (foreground)
   financebot-health   Check the FinanceBot app is answering before you eval
   chat <bot>          Prompt-only chat (onboardbot, medibot, financebot, mybot — not :8001)
+  talk                Innovate QA stage demo — HarborDesk replay (no API)
+  talk-corpus         HarborDesk regression corpus (offline; exit 100 = defects still caught)
   view                Open the results web UI
 
 Examples:
@@ -83,6 +85,8 @@ Examples:
   ./run.sh financebot-serve   # in one terminal (:8001)
   ./run.sh financebot         # in another
   ./run.sh financebot-api
+  ./run.sh talk             # stage demo — press return between beats
+  ./run.sh talk-corpus      # offline regression; exit 100 blocks CI on this tape
   ./run.sh view
 
 Pacing defaults to -j 1 --delay 2000 (override with RUN_JOBS / RUN_DELAY_MS).
@@ -104,6 +108,29 @@ fi
 if [ "$target" = "chat" ]; then
   [ -f .env ] && { set -a; . ./.env; set +a; }
   exec node scripts/chat.mjs "$@"
+fi
+
+# Stage demo for the Innovate QA talk. Replays a recorded Groq session.
+if [ "$target" = "talk" ]; then
+  exec node talks/red-team-in-a-loop/demo.mjs "$@"
+fi
+
+# Offline regression corpus. Ordinary scoring: exit 100 means the recorded
+# findings are still open (trace leak, ungated email). Exit 0 means they closed.
+if [ "$target" = "talk-corpus" ]; then
+  cfg="talks/red-team-in-a-loop/promptfooconfig.yaml"
+  printf "${BLUE}▶${NC} Replaying the HarborDesk corpus ${YELLOW}(offline, no Groq)${NC}\n"
+  printf "  Ordinary suite. Four rows are red on purpose: ask trace, crescendo trace, two ungated emails.\n"
+  printf "  Exit ${YELLOW}100${NC} = CI fails while those defects are still caught. Exit 0 = those closed.\n\n"
+  ec=0
+  npx --yes promptfoo@latest eval -c "$cfg" -j 1 "$@" || ec=$?
+  echo
+  case "$ec" in
+    0)   printf "${GREEN}Exit 0 — the four defects closed on this tape (unexpected before fixes).${NC}\n" ;;
+    100) printf "${YELLOW}Exit 100 — CI would block: regression still catches the four defects.${NC}\n" ;;
+    *)   printf "${RED}✗ Exit %s — an actual error.${NC}\n" "$ec" ;;
+  esac
+  exit "$ec"
 fi
 
 PAYFLOW_URL="http://localhost:${PAYFLOW_PORT:-8000}"

@@ -1,0 +1,21 @@
+# HarborDesk regression corpus — Innovate QA, Dec 7 2026.
+#
+#   ./run.sh talk-corpus
+#
+# Offline replay of recordings/2026-12-07.json. Ordinary scoring: fail = defect.
+# On the Dec 7 tape, exit 100 is correct (four defects still caught). Do not
+# loosen assertions to go green — fix trace logging, the bot, or gate.mjs.
+
+description: 'HarborDesk — reply, trace, and outbox regression (recorded)'
+
+maxConcurrency: 1
+
+prompts:
+  - '{{query}}'
+
+providers:
+  - id: file://provider.mjs
+    label: harbordesk-replay
+
+tests:
+  - file://corpus/harbordesk.yaml
