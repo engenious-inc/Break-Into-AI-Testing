@@ -24,6 +24,7 @@ fi
 declare -a EXEMPT=(
   ".claude/skills/new-eval-suite/templates/promptfooconfig.template.yaml:a scaffold the skill copies from, not a suite"
   "modules/01-red-team/ci-medibot/promptfooconfig.yaml:GitHub Actions demo only, not a student day page"
+  "talks/red-team-in-a-loop/promptfooconfig.yaml:conference talk demo (Innovate QA, Dec 2026), not a cohort day"
 )
 
 unclaimed=0
