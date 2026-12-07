@@ -295,7 +295,7 @@ function beatCorpus() {
   line(`${bold}./run.sh talk-corpus${reset}`);
   blank();
   line('Exit 100 = CI fails while those four defects are still caught. Exit 0 = you fixed or the tape changed.');
-  line(`${dim}talks/red-team-in-a-loop/ci-workflow.yml${reset}  is the same command in CI.`);
+  line(`${dim}.github/workflows/harbordesk-corpus.yml${reset}  is the same command in CI.`);
 }
 
 function beatClose() {
