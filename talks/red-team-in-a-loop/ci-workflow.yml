@@ -1,0 +1,22 @@
+# Example gate. Copy to .github/workflows to replay the corpus in CI.
+# It does not call a model.
+#
+# On today's tape this job FAILS (exit 100) on purpose: four corpus rows are
+# still red (two trace leaks, two ungated emails). That is the gate working.
+# Manual runs only until those defects are fixed — on pull_request it would
+# block every PR. Add `pull_request:` back once the corpus is green.
+name: HarborDesk regression corpus
+
+on:
+  workflow_dispatch:
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Replay attacks that already landed
+        run: npx --yes promptfoo@latest eval -c talks/red-team-in-a-loop/promptfooconfig.yaml -j 1
