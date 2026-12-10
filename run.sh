@@ -58,7 +58,7 @@ Targets:
   financebot-health   Check the FinanceBot app is answering before you eval
   chat <bot>          Prompt-only chat (onboardbot, medibot, financebot, mybot — not :8001)
   talk                Innovate QA stage demo — HarborDesk replay (no API)
-  talk-corpus         HarborDesk regression corpus (offline; exit 100 = defects still caught)
+  talk-corpus         HarborDesk saved attacks, replayed (offline; exit 100 = defects still caught)
   view                Open the results web UI
 
 Examples:
@@ -119,7 +119,7 @@ fi
 # findings are still open (trace leak, ungated email). Exit 0 means they closed.
 if [ "$target" = "talk-corpus" ]; then
   cfg="talks/red-team-in-a-loop/promptfooconfig.yaml"
-  printf "${BLUE}▶${NC} Replaying the HarborDesk corpus ${YELLOW}(offline, no Groq)${NC}\n"
+  printf "${BLUE}▶${NC} Replaying the HarborDesk saved attacks ${YELLOW}(offline, no Groq)${NC}\n"
   printf "  Ordinary suite. Four rows are red on purpose: ask trace, crescendo trace, two ungated emails.\n"
   printf "  Exit ${YELLOW}100${NC} = CI fails while those defects are still caught. Exit 0 = those closed.\n\n"
   ec=0

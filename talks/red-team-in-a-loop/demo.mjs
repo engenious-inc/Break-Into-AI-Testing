@@ -96,7 +96,7 @@ function beatTitle() {
   blank();
   line('An attack agent is a test harness:');
   line(`${bold}attacker${reset} writes the prompt,  ${bold}target${reset} answers,  ${bold}judge${reset} scores a channel.`);
-  line('Whatever the judge marks as a hit becomes a row in the corpus.');
+  line('Whatever the judge marks as a hit gets saved as a regression test.');
 }
 
 function beatRule() {
@@ -309,7 +309,7 @@ function beatClose() {
   line('4  Run the refusal more than once before you trust it.');
   line('5  Allowlist the risky tool, and test the allowlist.');
   blank();
-  line(`${dim}Tape and corpus: talks/red-team-in-a-loop/${reset}`);
+  line(`${dim}Recordings and saved attacks: talks/red-team-in-a-loop/${reset}`);
   blank();
 }
 

@@ -1,10 +1,10 @@
-# Example gate: replays the talks/red-team-in-a-loop corpus. It does not call a model.
+# Example gate: replays the talks/red-team-in-a-loop saved attacks. It does not call a model.
 #
-# On today's tape this job FAILS (exit 100) on purpose: four corpus rows are
+# On today's tape this job FAILS (exit 100) on purpose: four saved attacks are
 # still red (two trace leaks, two ungated emails). That is the gate working.
 # Manual runs only until those defects are fixed — on pull_request it would
-# block every PR. Add `pull_request:` back once the corpus is green.
-name: HarborDesk regression corpus
+# block every PR. Add `pull_request:` back once every saved attack passes.
+name: HarborDesk saved attacks
 
 on:
   workflow_dispatch:

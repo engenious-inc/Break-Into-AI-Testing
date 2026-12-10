@@ -16,7 +16,7 @@ Simple demo for the Innovate QA talk (Dec 7, 2026). You show a fake support bot 
 | **Reply** | What the **customer** sees in the chat. |
 | **Trace** | **Internal notes** the model writes while thinking (often saved in logs—not shown to the user). |
 | **Outbox** | Emails the bot actually tried to send (like checking an audit log, not the chat text). |
-| **Regression tests / corpus** | Saved attacks you re-run in automation so a fix does not silently break later. |
+| **Saved attacks** (regression tests) | Attacks that already worked, re-run in automation so a fixed bug cannot quietly come back. Tools often call this a *corpus*; say “saved attacks” on stage. |
 | **CI / exit code 100** | Your pipeline **fails the build** when tests fail—on purpose, until the real bugs are fixed. |
 | **Tape / replay** | A recording of a real model run from earlier today. The live demo plays the recording so the API cannot slow you down. |
 | **Attack agent** | One AI writes attacks against another AI, reads why they failed, and tries again. A code check decides if each try worked. |
